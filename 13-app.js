@@ -1,0 +1,48 @@
+const C=window.CFG||{},LIVE=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY);
+const T={ar:{vGen:"صوت مولَّد",vMahmoud:"بصوت محمود",vGenLong:"صوت راوي مولَّد بالذكاء الاصطناعي (مش صوت محمود)",ttl:"🌙 حواديت قبل النوم",tonight:"حدوتة الليلة",all:"الكل",fav:"⭐ المفضلة",settings:"الإعدادات",auto:"شغّل الحدوتة اللي بعدها تلقائياً",timer:"مؤقت النوم:",min:"د",off:"إيقاف",left:"باقي",share:"مشاركة",copied:"اتنسخ اللينك",voice:"🔊 الأصوات دي مولّدة بالذكاء الاصطناعي ما عدا اللي بصوت محمود",noaudio:"الصوت لسه ما اتضافش",play:"شغّل",read:"اقرأ",morning:"الصباح",lunch:"الغدا",day:"النهار",night:"النوم"},
+en:{vGen:"Generated voice",vMahmoud:"In Mahmoud's voice",vGenLong:"Generated narrator voice (not Mahmoud)",ttl:"🌙 Bedtime Stories",tonight:"Tonight's story",all:"All",fav:"⭐ Favorites",settings:"Settings",auto:"Autoplay next story",timer:"Sleep timer:",min:"min",off:"Off",left:"left",share:"Share",copied:"Link copied",voice:"🔊 Voices are AI generated except the ones recorded by Mahmoud",noaudio:"Audio not added yet",play:"Play",read:"Read",morning:"Morning",lunch:"Lunch",day:"Day",night:"Night"}};
+let cat=localStorage.cat||"all",lang=localStorage.lang||"ar",stories=[],slot="all",cur=null,favs=JSON.parse(localStorage.favs||"[]");
+const $=id=>document.getElementById(id),au=$("au");
+const H=(extra={})=>({apikey:C.SUPABASE_ANON_KEY,...extra});
+const pub=p=>p?(LIVE?`${C.SUPABASE_URL}/storage/v1/object/public/${p}`:p):"";
+async function load(){
+ if(!LIVE){stories=await (await fetch("demo/stories.json")).json();return}
+ const r=await fetch(C.SUPABASE_URL+"/rest/v1/stories?select=id,series,slot,emoji,cover_path,published,voice,story_versions(lang,title,body,audio_path)&published=eq.true&order=sort_order",{headers:H()});
+ stories=(await r.json()).map(s=>({id:s.id,series:s.series,voice:s.voice||"generated",slot:s.slot,emoji:s.emoji,cover:s.cover_path,published:s.published,versions:s.story_versions.map(v=>({lang:v.lang,title:v.title,body:v.body,audio:v.audio_path}))}));
+}
+const ver=s=>s.versions.find(v=>v.lang===lang)||s.versions[0];
+const day=()=>Math.floor((Date.now()+2*3600e3)/864e5);
+function night(){const n=stories.filter(s=>s.slot==="night"&&ver(s).audio&&s.published);return n.length?n[day()%n.length]:null}
+function card(s){const v=ver(s),d=document.createElement("div");d.className="card";
+ d.innerHTML=`<img loading="lazy" src="${pub(s.cover)}" alt=""><div class="t">${s.emoji||""} ${v.title}<div class="badge">${s.voice==="mahmoud"?"🎙️ "+T[lang].vMahmoud:"🔊 "+T[lang].vGen}</div></div>`;
+ const f=document.createElement("button");f.className="fav";f.textContent=favs.includes(s.id)?"⭐":"☆";f.onclick=e=>{e.stopPropagation();favs=favs.includes(s.id)?favs.filter(x=>x!==s.id):[...favs,s.id];localStorage.favs=JSON.stringify(favs);render()};
+ d.append(f);d.onclick=()=>open(s);return d}
+const CATS=[["all","📚",{ar:"الكل",en:"All"}],["girl","👧",{ar:"حواديت البنات",en:"Girls' stories"}],["zein","🚀",{ar:"سلسلة زين",en:"Zein series"}],["joshua","🌸",{ar:"سلسلة جوشا",en:"Joshua series"}],["mahmoud-voice-trial","🎙️",{ar:"بصوت محمود",en:"Mahmoud's voice"}],["hokosh","🧔",{ar:"حكاوي عم حوكش",en:"Uncle Hokosh tales"}]];
+const catOk=s=>cat==="all"||s.series===cat;
+function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+ $("ttl").textContent=t.ttl;$("langBtn").textContent=lang==="ar"?"EN":"عربي";$("stT").textContent=t.settings;$("autoL").textContent=t.auto;$("tmL").textContent=t.timer;$("voiceNote").textContent=t.voice;
+ const slots=["all","morning","lunch","day","night"];$("tabs").innerHTML="";
+ slots.forEach(k=>{const b=document.createElement("button");b.textContent=k==="all"?t.all:t[k];if(k===slot)b.className="on";b.onclick=()=>{slot=k;render()};$("tabs").append(b)});
+ const n=night(),tn=$("tonight");tn.innerHTML="";
+ if(n){const v=ver(n);tn.className="hero";tn.innerHTML=`<img src="${pub(n.cover)}" alt=""><div><div class="badge">${t.tonight}</div><b>${v.title}</b><br></div>`;const b=document.createElement("button");b.className="primary";b.textContent="▶ "+t.play;b.onclick=()=>open(n,true);tn.lastChild.append(b)}else tn.className="";
+ const fl=stories.filter(s=>favs.includes(s.id));$("favs").innerHTML=fl.length?`<h3>${t.fav}</h3>`:"";if(fl.length){const g=document.createElement("div");g.className="grid";fl.forEach(s=>g.append(card(s)));$("favs").append(g)}
+ $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];localStorage.cat=cat;render()};$("cats").append(b)});
+ $("hokosh").innerHTML=cat==="hokosh"?"<p class='badge'>"+(lang==="ar"?"🧔 لسه مفيش حكاوي هنا. أول ما عم حوكش يبعت صوته مع اسم الحكاية وهل هي للصغار ولا للكبار، بتظهر هنا.":"🧔 No tales here yet. They appear here once Uncle Hokosh sends his recording with the title and whether it is for kids or adults.")+"</p>":"";
+ const g=$("grid");g.innerHTML="";stories.filter(s=>(slot==="all"||s.slot===slot)&&catOk(s)).forEach(s=>g.append(card(s)));
+ $("timers").innerHTML="";[3,5,10,15,20,0].forEach(m=>{const b=document.createElement("button");b.textContent=m?m+" "+t.min:t.off;b.onclick=()=>setTimer(m);$("timers").append(b)});
+}
+function open(s,play){cur=s;const v=ver(s),t=T[lang];localStorage.last=s.id;
+ $("reader").innerHTML=`<div class="story"><img src="${pub(s.cover)}" alt=""><h2>${v.title}</h2><p class="badge">${s.voice==="mahmoud"?"🎙️ "+t.vMahmoud:"🔊 "+t.vGenLong}</p>${v.body.replace(/</g,"&lt;")}<p><button id="shr">${t.share}</button></p></div>`;
+ $("shr").onclick=async()=>{const u=location.href.split("#")[0],txt=v.title+" "+u;if(navigator.share)try{await navigator.share({title:v.title,url:u});return}catch(e){}try{await navigator.clipboard.writeText(txt)}catch(e){}alert(t.copied)};
+ $("reader").scrollIntoView({behavior:"smooth"});
+ if(v.audio){au.src=pub(v.audio);$("pname").textContent=v.title;$("player").classList.add("on");if(play!==false)au.play().catch(()=>{});logPlay(s,v)}else{$("pname").textContent=t.noaudio;$("player").classList.add("on");au.removeAttribute("src")}}
+let logged={};function logPlay(s,v){if(!LIVE||logged[s.id])return;logged[s.id]=1;fetch(C.SUPABASE_URL+"/rest/v1/story_plays",{method:"POST",headers:H({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify({story_id:s.id,lang:v.lang})}).catch(()=>{})}
+$("pp").onclick=()=>au.paused?au.play():au.pause();$("pclose").onclick=()=>{au.pause();$("player").classList.remove("on")};
+$("langBtn").onclick=()=>{lang=lang==="ar"?"en":"ar";localStorage.lang=lang;render()};
+$("auto").checked=localStorage.auto==="1";$("auto").onchange=e=>localStorage.auto=e.target.checked?"1":"0";
+au.onended=()=>{logged={};if($("auto").checked&&cur){const l=stories.filter(s=>ver(s).audio);const i=l.findIndex(s=>s.id===cur.id);if(l[i+1])open(l[i+1])}};
+let tm=null,fade=null;function setTimer(m){if(m){localStorage.night="1";document.body.classList.add("kd-night")}clearInterval(tm);clearInterval(fade);au.volume=1;$("tmState").textContent="";if(!m)return;let end=Date.now()+m*60000;
+ tm=setInterval(()=>{const r=end-Date.now();$("tmState").textContent=Math.ceil(r/60000)+" "+T[lang].min+" "+T[lang].left;
+  if(r<=30000){au.volume=Math.max(0,r/30000)}if(r<=0){clearInterval(tm);au.pause();au.volume=1;$("tmState").textContent=""}},1000)}
+load().then(()=>{render();typeof EXT!=="undefined"&&EXT.init();if(location.hash.startsWith("#play=")){const s=stories.find(x=>x.id===location.hash.slice(6));if(s)open(s,false)}});
+if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
