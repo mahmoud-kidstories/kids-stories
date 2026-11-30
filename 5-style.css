@@ -1,0 +1,23 @@
+:root{--bg:#10162f;--card:#1b2347;--ink:#f4f1ff;--mut:#a9b0d8;--acc:#ffd166}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;position:sticky;top:0;background:var(--bg);z-index:5}
+h1{font-size:1.2rem;margin:0}button,select,input{font:inherit}
+button{background:var(--card);color:var(--ink);border:1px solid #2d386b;border-radius:12px;padding:8px 12px;cursor:pointer}
+button.primary{background:var(--acc);color:#222;border:0;font-weight:700}
+main{padding:0 16px 120px;max-width:720px;margin:auto}
+.tabs{display:flex;gap:8px;overflow:auto;padding:4px 0 12px}.tabs button.on{background:var(--acc);color:#222}
+.hero{background:var(--card);border-radius:18px;padding:14px;margin-bottom:16px;display:flex;gap:12px;align-items:center}
+.hero img{width:84px;height:84px;border-radius:14px;object-fit:cover}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:var(--card);border-radius:16px;overflow:hidden;cursor:pointer;position:relative}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.card .t{padding:8px 10px;font-size:.9rem}
+.fav{position:absolute;top:6px;inset-inline-end:6px;background:#0008;border:0;border-radius:50%;width:34px;height:34px;padding:0}
+#player{position:fixed;inset:auto 0 0 0;background:#0c1126;border-top:1px solid #2d386b;padding:10px 16px;display:none}
+#player.on{display:block}#player .row{display:flex;gap:8px;align-items:center;max-width:720px;margin:auto;flex-wrap:wrap}
+#player .name{flex:1;min-width:120px;font-weight:700}
+.story{background:var(--card);border-radius:16px;padding:14px;margin:12px 0;white-space:pre-wrap}
+.story img{width:100%;border-radius:12px}
+section.settings{background:var(--card);border-radius:16px;padding:14px;margin:12px 0}
+.badge{font-size:.75rem;color:var(--mut)}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #2d386b;text-align:start}
+input[type=text],input[type=email],input[type=password],textarea{width:100%;padding:8px;border-radius:10px;border:1px solid #2d386b;background:#0c1126;color:var(--ink)}
