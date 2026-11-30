@@ -1,14 +1,14 @@
 const C=window.CFG||{},LIVE=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY);
 const T={ar:{vGen:"صوت مولَّد",vMahmoud:"بصوت محمود",vGenLong:"صوت راوي مولَّد بالذكاء الاصطناعي (مش صوت محمود)",ttl:"🌙 حواديت قبل النوم",tonight:"حدوتة الليلة",all:"الكل",fav:"⭐ المفضلة",settings:"الإعدادات",auto:"شغّل الحدوتة اللي بعدها تلقائياً",timer:"مؤقت النوم:",min:"د",off:"إيقاف",left:"باقي",share:"مشاركة",copied:"اتنسخ اللينك",voice:"🔊 الأصوات دي مولّدة بالذكاء الاصطناعي ما عدا اللي بصوت محمود",noaudio:"الصوت لسه ما اتضافش",play:"شغّل",read:"اقرأ",morning:"الصباح",lunch:"الغدا",day:"النهار",night:"النوم"},
 en:{vGen:"Generated voice",vMahmoud:"In Mahmoud's voice",vGenLong:"Generated narrator voice (not Mahmoud)",ttl:"🌙 Bedtime Stories",tonight:"Tonight's story",all:"All",fav:"⭐ Favorites",settings:"Settings",auto:"Autoplay next story",timer:"Sleep timer:",min:"min",off:"Off",left:"left",share:"Share",copied:"Link copied",voice:"🔊 Voices are AI generated except the ones recorded by Mahmoud",noaudio:"Audio not added yet",play:"Play",read:"Read",morning:"Morning",lunch:"Lunch",day:"Day",night:"Night"}};
-let cat=localStorage.cat||"all",lang=localStorage.lang||"ar",stories=[],slot="all",cur=null,favs=JSON.parse(localStorage.favs||"[]");
+let cat=localStorage.cat||"all",topic=localStorage.topic||"all",lang=localStorage.lang||"ar",stories=[],slot="all",cur=null,favs=JSON.parse(localStorage.favs||"[]");
 const $=id=>document.getElementById(id),au=$("au");
 const H=(extra={})=>({apikey:C.SUPABASE_ANON_KEY,...extra});
 const pub=p=>p?(LIVE?`${C.SUPABASE_URL}/storage/v1/object/public/${p}`:p):"";
 async function load(){
  if(!LIVE){stories=await (await fetch("demo/stories.json")).json();return}
- const r=await fetch(C.SUPABASE_URL+"/rest/v1/stories?select=id,series,slot,emoji,cover_path,published,voice,story_versions(lang,title,body,audio_path)&published=eq.true&order=sort_order",{headers:H()});
- stories=(await r.json()).map(s=>({id:s.id,series:s.series,voice:s.voice||"generated",slot:s.slot,emoji:s.emoji,cover:s.cover_path,published:s.published,versions:s.story_versions.map(v=>({lang:v.lang,title:v.title,body:v.body,audio:v.audio_path}))}));
+ const r=await fetch(C.SUPABASE_URL+"/rest/v1/stories?select=id,series,slot,emoji,cover_path,published,voice,topic,story_versions(lang,title,body,audio_path)&published=eq.true&order=sort_order",{headers:H()});
+ stories=(await r.json()).map(s=>({id:s.id,series:s.series,voice:s.voice||"generated",topic:s.topic||null,slot:s.slot,emoji:s.emoji,cover:s.cover_path,published:s.published,versions:s.story_versions.map(v=>({lang:v.lang,title:v.title,body:v.body,audio:v.audio_path}))}));
 }
 const ver=s=>s.versions.find(v=>v.lang===lang)||s.versions[0];
 const day=()=>Math.floor((Date.now()+2*3600e3)/864e5);
@@ -19,6 +19,8 @@ function card(s){const v=ver(s),d=document.createElement("div");d.className="car
  d.append(f);d.onclick=()=>open(s);return d}
 const CATS=[["all","📚",{ar:"الكل",en:"All"}],["girl","👧",{ar:"حواديت البنات",en:"Girls' stories"}],["zein","🚀",{ar:"سلسلة زين",en:"Zein series"}],["joshua","🌸",{ar:"سلسلة جوشا",en:"Joshua series"}],["mahmoud-voice-trial","🎙️",{ar:"بصوت محمود",en:"Mahmoud's voice"}],["hokosh","🧔",{ar:"حكاوي عم حوكش",en:"Uncle Hokosh tales"}]];
 const catOk=s=>cat==="all"||s.series===cat;
+const TOPICS=[["all","✨",{ar:"الكل",en:"All"}],["animals","🦁",{ar:"حيوانات",en:"Animals"}],["space","🌌",{ar:"فضاء",en:"Space"}],["values","💛",{ar:"قيم",en:"Values"}]];
+const topicOk=s=>topic==="all"||s.topic===topic;
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("ttl").textContent=t.ttl;$("langBtn").textContent=lang==="ar"?"EN":"عربي";$("stT").textContent=t.settings;$("autoL").textContent=t.auto;$("tmL").textContent=t.timer;$("voiceNote").textContent=t.voice;
  const slots=["all","morning","lunch","day","night"];$("tabs").innerHTML="";
@@ -27,8 +29,9 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  if(n){const v=ver(n);tn.className="hero";tn.innerHTML=`<img src="${pub(n.cover)}" alt=""><div><div class="badge">${t.tonight}</div><b>${v.title}</b><br></div>`;const b=document.createElement("button");b.className="primary";b.textContent="▶ "+t.play;b.onclick=()=>open(n,true);tn.lastChild.append(b)}else tn.className="";
  const fl=stories.filter(s=>favs.includes(s.id));$("favs").innerHTML=fl.length?`<h3>${t.fav}</h3>`:"";if(fl.length){const g=document.createElement("div");g.className="grid";fl.forEach(s=>g.append(card(s)));$("favs").append(g)}
  $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];localStorage.cat=cat;render()};$("cats").append(b)});
+ $("topics").innerHTML="";TOPICS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===topic)b.className="on";b.onclick=()=>{topic=c[0];localStorage.topic=topic;render()};$("topics").append(b)});
  $("hokosh").innerHTML=cat==="hokosh"?"<p class='badge'>"+(lang==="ar"?"🧔 لسه مفيش حكاوي هنا. أول ما عم حوكش يبعت صوته مع اسم الحكاية وهل هي للصغار ولا للكبار، بتظهر هنا.":"🧔 No tales here yet. They appear here once Uncle Hokosh sends his recording with the title and whether it is for kids or adults.")+"</p>":"";
- const g=$("grid");g.innerHTML="";stories.filter(s=>(slot==="all"||s.slot===slot)&&catOk(s)).forEach(s=>g.append(card(s)));
+ const g=$("grid");g.innerHTML="";stories.filter(s=>(slot==="all"||s.slot===slot)&&catOk(s)&&topicOk(s)).forEach(s=>g.append(card(s)));
  $("timers").innerHTML="";[3,5,10,15,20,0].forEach(m=>{const b=document.createElement("button");b.textContent=m?m+" "+t.min:t.off;b.onclick=()=>setTimer(m);$("timers").append(b)});
 }
 function open(s,play){cur=s;const v=ver(s),t=T[lang];localStorage.last=s.id;
