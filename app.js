@@ -31,7 +31,13 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];localStorage.cat=cat;render()};$("cats").append(b)});
  $("topics").innerHTML="";TOPICS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===topic)b.className="on";b.onclick=()=>{topic=c[0];localStorage.topic=topic;render()};$("topics").append(b)});
  const hk=stories.some(s=>s.series==="hokosh"&&topicOk(s)&&(slot==="all"||s.slot===slot));$("hokosh").innerHTML=cat==="hokosh"&&!hk?"<p class='badge'>"+(lang==="ar"?"🧔 لسه مفيش حكاوي هنا. أول ما عم حوكش يبعت صوته مع اسم الحكاية وهل هي للصغار ولا للكبار، بتظهر هنا.":"🧔 No tales here yet. They appear here once Uncle Hokosh sends his recording with the title and whether it is for kids or adults.")+"</p>":"";
- const g=$("grid");g.innerHTML="";stories.filter(s=>(slot==="all"||s.slot===slot)&&catOk(s)&&topicOk(s)).forEach(s=>g.append(card(s)));
+ const g=$("grid");g.innerHTML="";const fs=stories.filter(s=>catOk(s)&&topicOk(s));
+ if(slot!=="all"){fs.filter(s=>s.slot===slot).forEach(s=>g.append(card(s)))}
+ else{const SG=[["morning","\u{1F305}"],["lunch","\u{1F37D}\uFE0F"],["day","\u2600\uFE0F"],["night","\u{1F319}"]];const h=new Date().getHours(),cs=h>=5&&h<12?"morning":h>=12&&h<16?"lunch":h>=16&&h<19?"day":"night";
+  SG.forEach(([k,e])=>{const list=fs.filter(s=>s.slot===k);if(!list.length)return;
+   const d=document.createElement("details");d.className="slotgroup";if(k===cs)d.open=true;
+   const m=document.createElement("summary");m.innerHTML=e+" "+t[k]+" <span class='cnt'>"+list.length+"</span>";d.append(m);
+   const gr=document.createElement("div");gr.className="grid";list.forEach(s=>gr.append(card(s)));d.append(gr);g.append(d)})}
  $("timers").innerHTML="";[3,5,10,15,20,0].forEach(m=>{const b=document.createElement("button");b.textContent=m?m+" "+t.min:t.off;b.onclick=()=>setTimer(m);$("timers").append(b)});
 }
 function open(s,play){cur=s;const v=ver(s),t=T[lang];localStorage.last=s.id;
