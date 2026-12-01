@@ -26,7 +26,7 @@ function drawGen(){const p=E("pGen"),T=t();p.innerHTML="";const w=X.worlds;
  p.append(out,el("p",{class:"badge"},T.note))}
 // ---------- games
 function closeGame(){X.unmount(E("gameHost"));openGame=-1;gameMode=""}
-function drawGames(){const p=E("pGames"),T=t();p.innerHTML="";if(openGame>=0){const g=X.games[openGame];p.append(el("button",{onclick:()=>{closeGame();drawGames()}},T.back),el("h3",{},g.emoji+" "+g[lang]));if(!gameMode){p.append(el("p",{class:"badge"},T.howPlay),row(el("button",{class:"primary",onclick:()=>{gameMode="solo";drawGames()}},T.solo),el("button",{class:"primary",onclick:()=>{gameMode="duo";drawGames()}},T.duo)));return}p.append(el("div",{id:"gameHost"}));X.mountGame(E("gameHost"),openGame,lang,gameMode);return}
+function drawGames(){const p=E("pGames"),T=t();p.innerHTML="";if(openGame>=0){const g=X.games[openGame];p.append(el("button",{onclick:()=>{closeGame();drawGames()}},T.back),el("h3",{},g.emoji+" "+g[lang]));if(!gameMode){p.append(el("p",{class:"badge"},T.howPlay),el("div",{class:"xrow"},el("button",{class:"primary",onclick:()=>{gameMode="solo";drawGames()}},T.solo),el("button",{class:"primary",onclick:()=>{gameMode="duo";drawGames()}},T.duo)));return}p.append(el("div",{id:"gameHost"}));X.mountGame(E("gameHost"),openGame,lang,gameMode);return}
  p.append(el("h3",{},T.games),el("div",{class:"gtiles"},X.games.map((g,i)=>el("button",{class:"gt",onclick:()=>{openGame=i;drawGames()}},el("span",{class:"ge"},g.emoji),g[lang]))))}
 // ---------- settings
 function drawSet(){const p=E("extraSet"),T=t();p.innerHTML="";
