@@ -12,8 +12,11 @@ async function list(){const [s,c]=await Promise.all([fetch(C.SUPABASE_URL+"/rest
   const b=document.createElement("button");b.textContent=x.published?"✅":"⏸";b.onclick=async()=>{await fetch(C.SUPABASE_URL+"/rest/v1/stories?id=eq."+x.id,{method:"PATCH",headers:H({"Content-Type":"application/json"}),body:JSON.stringify({published:!x.published})});list()};tr.lastChild.append(b);$("tb").append(tr)})}
 async function up(bucket,f){const n=Date.now()+"-"+f.name.replace(/[^\w.\-]/g,"_");const r=await fetch(`${C.SUPABASE_URL}/storage/v1/object/${bucket}/${n}`,{method:"POST",headers:H({"Content-Type":f.type,"x-upsert":"true"}),body:f});if(!r.ok)throw new Error(await r.text());return bucket+"/"+n}
 $("add").onclick=async()=>{try{$("amsg").textContent="...";const a=$("na").files[0],cv=$("nc").files[0];
+ if(!a&&!confirm("مفيش ملف صوت مختار - الحكاية هتنشر للقراءة بس من غير صوت. متأكد؟")){$("amsg").textContent="";return}
  const ap=a?await up("audio",a):null,cp=cv?await up("covers",cv):null;
- const s=await fetch(C.SUPABASE_URL+"/rest/v1/stories",{method:"POST",headers:H({"Content-Type":"application/json",Prefer:"return=representation"}),body:JSON.stringify({slot:$("ns").value,series:$("ncat").value,topic:$("ntopic").value||null,emoji:$("ne").value,voice:$("nv").value,cover_path:cp,published:true})}).then(r=>r.json());
- await fetch(C.SUPABASE_URL+"/rest/v1/story_versions",{method:"POST",headers:H({"Content-Type":"application/json"}),body:JSON.stringify({story_id:s[0].id,lang:$("nl").value,title:$("nt").value,body:$("nb").value,audio_path:ap})});
+ const sr=await fetch(C.SUPABASE_URL+"/rest/v1/stories",{method:"POST",headers:H({"Content-Type":"application/json",Prefer:"return=representation"}),body:JSON.stringify({slot:$("ns").value,series:$("ncat").value,topic:$("ntopic").value||null,emoji:$("ne").value,voice:$("nv").value,cover_path:cp,published:true})});const s=await sr.json();
+ if(!sr.ok||!Array.isArray(s)||!s[0])throw new Error("حفظ الحكاية فشل: "+JSON.stringify(s));
+ const vr=await fetch(C.SUPABASE_URL+"/rest/v1/story_versions",{method:"POST",headers:H({"Content-Type":"application/json"}),body:JSON.stringify({story_id:s[0].id,lang:$("nl").value,title:$("nt").value,body:$("nb").value,audio_path:ap})});
+ if(!vr.ok)throw new Error("حفظ النص فشل: "+await vr.text());
  $("amsg").textContent="تمت الإضافة";list()}catch(e){$("amsg").textContent="خطأ: "+e.message}};
 if(TOK&&C.SUPABASE_URL)show().catch(()=>{});
