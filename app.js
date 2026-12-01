@@ -63,5 +63,6 @@ au.onended=()=>{logged={};if(cur){delete posMap[cur.id];localStorage.pos=JSON.st
 let tm=null,fade=null;function setTimer(m){if(m){localStorage.night="1";document.body.classList.add("kd-night")}clearInterval(tm);clearInterval(fade);au.volume=1;$("tmState").textContent="";if(!m)return;let end=Date.now()+m*60000;
  tm=setInterval(()=>{const r=end-Date.now();$("tmState").textContent=Math.ceil(r/60000)+" "+T[lang].min+" "+T[lang].left;
   if(r<=30000){au.volume=Math.max(0,r/30000)}if(r<=0){clearInterval(tm);au.pause();au.volume=1;$("tmState").textContent=""}},1000)}
+window.__render=render;
 load().then(()=>{render();typeof EXT!=="undefined"&&EXT.init();if(location.hash.startsWith("#play=")){const s=stories.find(x=>x.id===location.hash.slice(6));if(s)open(s,false)}});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
