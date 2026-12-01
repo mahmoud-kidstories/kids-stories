@@ -60,3 +60,5 @@ body.kd-night{--bg:#0a0a14;--card:#14121f;--ink:#c9c5de;--acc:#b9a6ff}
 .pinv{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
 .pinb{background:var(--card);padding:18px;border-radius:16px;display:flex;flex-direction:column;gap:8px;max-width:320px;width:100%;text-align:center}
 .pinb input{font-size:22px;text-align:center;letter-spacing:8px}
+.gback{display:block;width:100%;margin:0 0 8px;padding:14px;font-size:20px;font-weight:700;border-radius:14px;background:#ffd54a;color:#10162f;border:none;box-shadow:0 2px 0 rgba(0,0,0,.35)}
+.gback:active{transform:translateY(1px)}
