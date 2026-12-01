@@ -45,3 +45,18 @@ nav#nav{display:flex;gap:6px;padding:0 16px 8px;max-width:720px;margin:auto;over
 a.lnk{color:var(--acc)}
 body.kd-night{--bg:#0a0a14;--card:#14121f;--ink:#c9c5de;--acc:#b9a6ff}
 .slotgroup{grid-column:1/-1;margin:10px 0}.slotgroup summary{cursor:pointer;list-style:none;background:var(--card);border:1px solid #2d386b;border-radius:14px;padding:12px 14px;font-weight:700;font-size:1.05rem}.slotgroup summary::-webkit-details-marker{display:none}.slotgroup summary .cnt{float:inline-end;font-weight:400;color:var(--mut);font-size:.85rem}.slotgroup[open] summary{margin-bottom:10px;border-color:var(--acc)}
+
+/* game sounds & light animations */
+.kd-win{animation:kdglow .9s ease-in-out infinite alternate}
+@keyframes kdglow{from{filter:brightness(1)}to{filter:brightness(1.3);text-shadow:0 0 14px #ffd166}}
+.kd-cell,.kd-card,.kd-big2{transition:transform .08s,box-shadow .2s}
+.kd-cell:active,.kd-card:active,.kd-big2:active{transform:scale(.9);box-shadow:0 0 14px #ffd166}
+.kd-card.is-up{animation:kdpop .25s}
+@keyframes kdpop{0%{transform:scale(.7)}70%{transform:scale(1.1)}100%{transform:scale(1)}}
+.gt{position:relative;transition:transform .08s}.gt:active{transform:scale(.94)}
+.gh{position:absolute;top:2px;inset-inline-start:6px;font-size:13px;cursor:pointer;z-index:2}
+.kd-hint{animation:kdfade .3s}
+@keyframes kdfade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.pinv{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:99;padding:20px}
+.pinb{background:var(--card);padding:18px;border-radius:16px;display:flex;flex-direction:column;gap:8px;max-width:320px;width:100%;text-align:center}
+.pinb input{font-size:22px;text-align:center;letter-spacing:8px}
