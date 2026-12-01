@@ -11,8 +11,9 @@ const H=(extra={})=>({apikey:C.SUPABASE_ANON_KEY,...extra});
 const pub=p=>p?(LIVE?`${C.SUPABASE_URL}/storage/v1/object/public/${p}`:p):"";
 async function load(){
  if(!LIVE){stories=await (await fetch("demo/stories.json")).json();return}
- const r=await fetch(C.SUPABASE_URL+"/rest/v1/stories?select=id,series,slot,emoji,cover_path,published,voice,topic,story_versions(lang,title,body,audio_path)&published=eq.true&order=sort_order",{headers:H()});
- stories=(await r.json()).map(s=>({id:s.id,series:s.series,voice:s.voice||"generated",topic:s.topic||null,slot:s.slot,emoji:s.emoji,cover:s.cover_path,published:s.published,versions:s.story_versions.map(v=>({lang:v.lang,title:v.title,body:v.body,audio:v.audio_path}))}));
+ let r=await fetch(C.SUPABASE_URL+"/rest/v1/stories?select=id,series,slot,emoji,cover_path,published,voice,topic,age,story_versions(lang,title,body,audio_path)&published=eq.true&order=sort_order",{headers:H()});
+ if(!r.ok)r=await fetch(C.SUPABASE_URL+"/rest/v1/stories?select=id,series,slot,emoji,cover_path,published,voice,topic,story_versions(lang,title,body,audio_path)&published=eq.true&order=sort_order",{headers:H()});
+ stories=(await r.json()).map(s=>({id:s.id,series:s.series,voice:s.voice||"generated",topic:s.topic||null,age:s.age||null,slot:s.slot,emoji:s.emoji,cover:s.cover_path,published:s.published,versions:s.story_versions.map(v=>({lang:v.lang,title:v.title,body:v.body,audio:v.audio_path}))}));
 }
 const ver=s=>s.versions.find(v=>v.lang===lang)||s.versions[0];
 const day=()=>Math.floor((Date.now()+2*3600e3)/864e5);
@@ -20,12 +21,13 @@ const band=()=>{const h=new Date().getHours();return h>=5&&h<12?"morning":h>=12&
 function night(){let n=stories.filter(s=>s.slot===band()&&ver(s).audio&&s.published);if(!n.length)n=stories.filter(s=>s.slot==="night"&&ver(s).audio&&s.published);return n.length?n[day()%n.length]:null}
 function card(s){const v=ver(s),d=document.createElement("div");d.className="card";
  d.innerHTML=`<img loading="lazy" src="${pub(s.cover)}" alt=""><div class="t">${s.emoji||""} ${v.title}<div class="badge">${s.voice==="mahmoud"?"🎙️ "+T[lang].vMahmoud:"🔊 "+T[lang].vGen}</div></div>`;
- const f=document.createElement("button");f.className="fav";f.textContent=favs.includes(s.id)?"⭐":"☆";f.onclick=e=>{e.stopPropagation();favs=favs.includes(s.id)?favs.filter(x=>x!==s.id):[...favs,s.id];localStorage.favs=JSON.stringify(favs);render()};
+ const f=document.createElement("button");f.className="fav";f.textContent=favs.includes(s.id)?"❤️":"🤍";f.onclick=e=>{e.stopPropagation();favs=favs.includes(s.id)?favs.filter(x=>x!==s.id):[...favs,s.id];localStorage.favs=JSON.stringify(favs);render()};
  d.append(f);d.onclick=()=>open(s);return d}
 const CATS=[["all","📚",{ar:"الكل",en:"All"}],["girl","👧",{ar:"حواديت البنات",en:"Girls' stories"}],["zein","🚀",{ar:"سلسلة زين",en:"Zein series"}],["joshua","🌸",{ar:"سلسلة جوشا",en:"Joshua series"}],["mahmoud-voice-trial","🎙️",{ar:"بصوت محمود",en:"Mahmoud's voice"}],["hokosh","🧔",{ar:"حكاوي عم حوكش",en:"Uncle Hokosh tales"}]];
 const catOk=s=>cat==="all"||s.series===cat;
 const TOPICS=[["all","✨",{ar:"الكل",en:"All"}],["animals","🦁",{ar:"حيوانات",en:"Animals"}],["space","🌌",{ar:"فضاء",en:"Space"}],["values","💛",{ar:"قيم",en:"Values"}]];
 const topicOk=s=>topic==="all"||s.topic===topic;
+function ageOrd(l){try{const KD=JSON.parse(localStorage.kids||"[]"),kid=KD.find(k=>k.name===(localStorage.kidActive||""));return kid?[...l].sort((a,b)=>((b.age===kid.age?1:0)-(a.age===kid.age?1:0))):l}catch(e){return l}}
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
  $("ttl").textContent=t.ttl;$("langBtn").textContent=lang==="ar"?"EN":"عربي";$("stT").textContent=t.settings;$("autoL").textContent=t.auto;$("tmL").textContent=t.timer;$("voiceNote").textContent=t.voice;
  const slots=["all","morning","lunch","day","night"];$("tabs").innerHTML="";
@@ -34,11 +36,13 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  if(cs){const v=ver(cs),p=posMap[cs.id],rem=Math.max(1,Math.round((p[1]-p[0])/60));cn.className="hero";cn.innerHTML=`<img src="${pub(cs.cover)}" alt=""><div><div class="badge">${t.cont}</div><b>${v.title}</b><br><span class="badge">${t.left} ~${rem} ${t.min}</span></div>`;const b=document.createElement("button");b.className="primary";b.textContent="▶ "+t.play;b.onclick=()=>open(cs,true);cn.lastChild.append(b)}else cn.className="";
  const n=night(),tn=$("tonight");tn.innerHTML="";
  if(n){const v=ver(n);tn.className="hero";tn.innerHTML=`<img src="${pub(n.cover)}" alt=""><div><div class="badge">${{morning:t.heroM,lunch:t.heroL,day:t.heroD,night:t.heroN}[band()]}</div><b>${v.title}</b><br></div>`;const b=document.createElement("button");b.className="primary";b.textContent="▶ "+t.play;b.onclick=()=>open(n,true);tn.lastChild.append(b)}else tn.className="";
- const fl=stories.filter(s=>favs.includes(s.id));$("favs").innerHTML=fl.length?`<h3>${t.fav}</h3>`:"";if(fl.length){const g=document.createElement("div");g.className="grid";fl.forEach(s=>g.append(card(s)));$("favs").append(g)}
+ const fl=ageOrd(stories.filter(s=>favs.includes(s.id)));$("favs").innerHTML=fl.length?`<h3>${t.fav}</h3>`:"";if(fl.length){const g=document.createElement("div");g.className="grid";fl.forEach(s=>g.append(card(s)));$("favs").append(g)}
  $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];localStorage.cat=cat;render()};$("cats").append(b)});
  $("topics").innerHTML="";TOPICS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===topic)b.className="on";b.onclick=()=>{topic=c[0];localStorage.topic=topic;render()};$("topics").append(b)});
  const hk=stories.some(s=>s.series==="hokosh"&&topicOk(s)&&(slot==="all"||s.slot===slot));$("hokosh").innerHTML=cat==="hokosh"&&!hk?"<p class='badge'>"+(lang==="ar"?"🧔 لسه مفيش حكاوي هنا. أول ما عم حوكش يبعت صوته مع اسم الحكاية وهل هي للصغار ولا للكبار، بتظهر هنا.":"🧔 No tales here yet. They appear here once Uncle Hokosh sends his recording with the title and whether it is for kids or adults.")+"</p>":"";
- const g=$("grid");g.innerHTML="";const fs=stories.filter(s=>catOk(s)&&topicOk(s));
+ const kr=$("kidsRow");kr.innerHTML="";const KD=JSON.parse(localStorage.kids||"[]"),ka=localStorage.kidActive||"";
+ KD.forEach(k=>{const b=document.createElement("button");b.textContent=(k.gender==="girl"?"👧 ":"👦 ")+k.name;if(k.name===ka)b.className="on";b.onclick=()=>{localStorage.kidActive=k.name===ka?"":k.name;render()};kr.append(b)});
+ const g=$("grid");g.innerHTML="";const fs=ageOrd(stories.filter(s=>catOk(s)&&topicOk(s)));
  if(slot!=="all"){fs.filter(s=>s.slot===slot).forEach(s=>g.append(card(s)))}
  else{const SG=[["morning","\u{1F305}"],["lunch","\u{1F37D}\uFE0F"],["day","\u2600\uFE0F"],["night","\u{1F319}"]];  SG.forEach(([k,e])=>{const list=fs.filter(s=>s.slot===k);if(!list.length)return;
    const d=document.createElement("details");d.className="slotgroup";
