@@ -105,3 +105,27 @@ body.kd-night{--bg:#0a0a14;--bg2:#07070f;--card:#14121f;--card2:#1c1929;--ink:#c
 .gcell{aspect-ratio:1;font-size:34px;font-weight:800;border:none;border-radius:14px;background:linear-gradient(180deg,var(--acc),var(--acc2));color:#10162f;box-shadow:0 3px 0 rgba(0,0,0,.3);transition:transform .1s}
 .gcell:active{transform:scale(.93)}
 .gcell.off{background:transparent;box-shadow:none;pointer-events:none}
+
+/* renewed old games */
+.gmem{display:grid;gap:8px;margin-top:12px}
+.gcard{aspect-ratio:1;font-size:clamp(20px,6vw,30px);border-radius:14px;border:none;background:linear-gradient(145deg,#2a3570,#1b2547);box-shadow:0 3px 10px rgba(0,0,0,.35);cursor:pointer;transition:transform .15s,background .2s}
+.gcard:active{transform:scale(.94)}
+.gcard.open{background:linear-gradient(145deg,#fff3d6,#ffe3a3);transform:scale(1.04)}
+.gcard.ok{background:linear-gradient(145deg,#c8f7c5,#8ee08a);opacity:.85}
+.gholes{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px;max-width:340px;margin-inline:auto}
+.ghole{aspect-ratio:1;border-radius:50%;border:none;background:radial-gradient(circle at 50% 70%,#101736,#1b2547);box-shadow:inset 0 6px 14px rgba(0,0,0,.5);font-size:clamp(26px,8vw,40px);cursor:pointer;transition:transform .1s}
+.ghole:active{transform:scale(.92)}
+.gsim{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:280px;margin:14px auto 0}
+.gsp{aspect-ratio:1.15;border-radius:18px;border:none;opacity:.5;box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer;transition:opacity .12s,transform .12s}
+.gsp.lit{opacity:1;transform:scale(1.06)}
+.gxo{display:grid;grid-template-columns:repeat(3,minmax(0,92px));gap:10px;justify-content:center;margin-top:14px}
+.gxc{width:92px;height:92px;font-size:42px;border-radius:18px;border:none;background:linear-gradient(145deg,#2a3570,#1b2547);box-shadow:0 4px 12px rgba(0,0,0,.35);cursor:pointer;transition:transform .12s}
+.gxc:active{transform:scale(.94)}
+.gxo .gxc{font-size:0}
+.gxo .gxc.mark{font-size:42px}
+.gq{font-size:clamp(28px,8vw,38px);text-align:center;margin:20px 0 6px;font-weight:800;letter-spacing:1px}
+.gopt{display:flex;gap:12px;justify-content:center;margin-top:14px}
+.gopt button{min-width:72px;padding:16px 0;font-size:24px;font-weight:800;border-radius:16px;border:none;background:linear-gradient(145deg,#f5a623,#e8890c);color:#fff;box-shadow:0 4px 12px rgba(232,137,12,.35);cursor:pointer;transition:transform .12s}
+.gopt button:active{transform:scale(.93)}
+.shake{animation:kshake .3s}
+@keyframes kshake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
