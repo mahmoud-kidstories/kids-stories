@@ -49,6 +49,9 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
    const m=document.createElement("summary");m.innerHTML=e+" "+t[k]+" <span class='cnt'>"+list.length+"</span>";d.append(m);
    const gr=document.createElement("div");gr.className="grid";list.forEach(s=>gr.append(card(s)));d.append(gr);g.append(d)})}
  $("timers").innerHTML="";[3,5,10,15,20,0].forEach(m=>{const b=document.createElement("button");b.textContent=m?m+" "+t.min:t.off;b.onclick=()=>setTimer(m);$("timers").append(b)});
+ if(!g.children.length){const em=document.createElement("p");em.className="badge";em.style.cssText="text-align:center;padding:26px 12px;font-size:17px;line-height:1.9";em.textContent=stories.length===0?(lang==="ar"?"⏳ لسه بنحمّل الحواديت... لو طوّلت، اقفل الصفحة وافتحها تاني":"⏳ Still loading stories... if it takes long, close and reopen the page"):(lang==="ar"?"👀 مفيش حواديت بالاختيارات دي. جرّب اختيار تاني":"👀 No stories match these picks. Try another one");g.append(em);
+  if(stories.length>0&&(cat!=="all"||topic!=="all"||slot!=="all")){const rb=document.createElement("button");rb.className="primary";rb.style.cssText="display:block;margin:12px auto 0";rb.textContent=lang==="ar"?"📚 شوف كل الحواديت":"📚 See all stories";rb.onclick=()=>{cat="all";topic="all";slot="all";localStorage.cat="all";localStorage.topic="all";render()};g.append(rb)}}
+
 }
 function open(s,play){cur=s;const v=ver(s),t=T[lang];localStorage.last=s.id;
  $("reader").innerHTML=`<div class="story"><img src="${pub(s.cover)}" alt=""><h2>${v.title}</h2><p class="badge">${s.voice==="mahmoud"?"🎙️ "+t.vMahmoud:"🔊 "+t.vGenLong}</p>${v.body.replace(/</g,"&lt;")}<p><button id="shr">${t.share}</button></p></div>`;
