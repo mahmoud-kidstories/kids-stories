@@ -63,75 +63,108 @@ async function togglePush(T){const C=window.CFG||{};try{
  drawSet();return T.pushDone}catch(e){return T.pushNo}}
 // ---------- extra games (built here; x.js games stay first)
 let myCleanup=null;const KDN=X.games.length;
-function winAt(h,txt){h.append(el("div",{class:"kd-win"},txt))}
+const LVN=["١","٢","٣"];
+function winAt(h,txt,next){const w=el("div",{},el("div",{class:"kd-win"},txt));if(next)w.append(el("button",{class:"gnext",onclick:next},"▶ المرحلة اللي بعدها"));h.append(w)}
+function lvlTag(h,ln,lv){h.append(el("div",{class:"glvlw"},el("span",{class:"glvl"},(ln==="ar"?"المرحلة ":"Level ")+LVN[lv-1])))}
 const MY_GAMES=[
-{emoji:"🍓",ar:"صيد الفاكهة",en:"Fruit catch",hint:{ar:"حرّك السلة واجمع ١٠ فاكهات 🍓",en:"Move the basket and catch 10 fruits"},mount(h,ln){
- h.append(el("p",{class:"badge"},this.hint[ln]));const a=el("div",{class:"garea"});const b=el("div",{class:"gbask"},"🧺");a.append(b);h.append(a);
- let x=160,fr=[],got=0,over=false,tk=0,raf;const cnt=el("p",{class:"gscore"},"0 / 10");h.append(cnt);
- const mv=e=>{const r=a.getBoundingClientRect();const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;x=Math.max(26,Math.min(r.width-26,cx));b.style.left=(x-26)+"px"};
- a.addEventListener("pointermove",mv);a.addEventListener("touchmove",mv,{passive:true});
- function loop(){if(over)return;tk++;
-  if(tk%40===0){const f=el("div",{class:"gfruit"},["🍓","🍎","🍊","🍇","🍉"][Math.floor(Math.random()*5)]);f.style.left=(8+Math.random()*Math.max(40,a.clientWidth-60))+"px";f._y=-30;a.append(f);fr.push(f)}
-  fr.forEach(f=>{f._y+=2.2;f.style.top=f._y+"px";const fx=parseFloat(f.style.left)+15;
-   if(f._y>296&&f._y<346&&Math.abs(fx-x)<42){f._dead=1;f.remove();got++;cnt.textContent=got+" / 10";Snd.pop();if(got>=10){over=true;winAt(h,"🎉 برافو! جمعت العشر فاكهات")}}
-   else if(f._y>370){f._dead=1;f.remove()}});
-  fr=fr.filter(f=>!f._dead);if(!over)raf=requestAnimationFrame(loop)}
- loop();return()=>{over=true;cancelAnimationFrame(raf)}}},
-{emoji:"🐍",ar:"الثعبان الجعان",en:"Hungry snake",hint:{ar:"كل ٨ تفاحات وانت كسبان 🍎",en:"Eat 8 apples to win"},mount(h,ln){
- h.append(el("p",{class:"badge"},this.hint[ln]));
- const N=15,c=el("canvas",{class:"gsnake",width:"300",height:"300"});h.append(c);const g=c.getContext("2d");
- let sn=[[7,7],[6,7]],d=[1,0],ap=[3,3],ate=0,alive=true,tm;
- const cnt=el("p",{class:"gscore"},"0 / 8");h.append(cnt);
- const pad=el("div",{class:"gpad"});[["⬆️",0,-1],["⬅️",-1,0],["➡️",1,0],["⬇️",0,1]].forEach(([s,dx,dy])=>pad.append(el("button",{onclick:()=>{if(dx!==-d[0]||dy!==-d[1])d=[dx,dy]}},s)));h.append(pad);
- const kd=e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m&&(m[0]!==-d[0]||m[1]!==-d[1]))d=m};document.addEventListener("keydown",kd);
- function place(){do{ap=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)]}while(sn.some(s=>s[0]===ap[0]&&s[1]===ap[1]))}
- function draw(){g.fillStyle="#10162f";g.fillRect(0,0,300,300);g.font="16px serif";g.fillText("🍎",ap[0]*20+1,ap[1]*20+17);g.fillStyle="#43a047";sn.forEach((s,i)=>{g.fillStyle=i?"#43a047":"#66bb6a";g.beginPath();g.roundRect(s[0]*20+2,s[1]*20+2,16,16,5);g.fill()})}
- function step(){if(!alive)return;let hd=[sn[0][0]+d[0],sn[0][1]+d[1]];
-  if(hd[0]<0||hd[0]>=N||hd[1]<0||hd[1]>=N||sn.some(s=>s[0]===hd[0]&&s[1]===hd[1])){Snd.oh();sn=[[7,7],[6,7]];d=[1,0];draw();return}
-  sn.unshift(hd);
-  if(hd[0]===ap[0]&&hd[1]===ap[1]){ate++;cnt.textContent=ate+" / 8";Snd.pop();place();if(ate>=8){alive=false;draw();winAt(h,"🎉 برافو! الثعبان شبع");return}}else sn.pop();
-  draw()}
- tm=setInterval(step,220);draw();return()=>{alive=false;clearInterval(tm);document.removeEventListener("keydown",kd)}}},
+{emoji:"🍓",ar:"صيد الفاكهة",en:"Fruit catch",mount(h,ln){
+ const P=[{sp:40,v:2.2,goal:10},{sp:32,v:2.8,goal:12},{sp:26,v:3.4,goal:15}];
+ let clean=()=>{};
+ const self=this;
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];
+  lvlTag(h,ln,lv);h.append(el("p",{class:"badge"},ln==="ar"?"حرّك السلة واجمع "+p.goal+" فاكهة 🍓":"Move the basket and catch "+p.goal+" fruits"));
+  const a=el("div",{class:"garea"});const b=el("div",{class:"gbask"},"🧺");a.append(b);h.append(a);
+  let x=160,fr=[],got=0,over=false,tk=0,raf;const cnt=el("p",{class:"gscore"},"0 / "+p.goal);h.append(cnt);
+  const mv=e=>{const r=a.getBoundingClientRect();const cx=(e.touches?e.touches[0].clientX:e.clientX)-r.left;x=Math.max(26,Math.min(r.width-26,cx));b.style.left=(x-26)+"px"};
+  a.addEventListener("pointermove",mv);a.addEventListener("touchmove",mv,{passive:true});
+  function loop(){if(over)return;tk++;
+   if(tk%p.sp===0){const f=el("div",{class:"gfruit"},["🍓","🍎","🍊","🍇","🍉"][Math.floor(Math.random()*5)]);f.style.left=(8+Math.random()*Math.max(40,a.clientWidth-60))+"px";f._y=-30;a.append(f);fr.push(f)}
+   fr.forEach(f=>{f._y+=p.v;f.style.top=f._y+"px";const fx=parseFloat(f.style.left)+15;
+    if(f._y>296&&f._y<346&&Math.abs(fx-x)<42){f._dead=1;f.remove();got++;cnt.textContent=got+" / "+p.goal;Snd.pop();
+     if(got>=p.goal){over=true;if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));else winAt(h,"🏆 بطل! خلصت كل المراحل")}}
+    else if(f._y>370){f._dead=1;f.remove()}});
+   fr=fr.filter(f=>!f._dead);if(!over)raf=requestAnimationFrame(loop)}
+  loop();clean=()=>{over=true;cancelAnimationFrame(raf)}}
+ start(1);return()=>clean()}},
+{emoji:"🐍",ar:"الثعبان الجعان",en:"Hungry snake",mount(h,ln){
+ const P=[{tm:220,goal:8},{tm:180,goal:10},{tm:145,goal:12}];
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];
+  lvlTag(h,ln,lv);h.append(el("p",{class:"badge"},ln==="ar"?"كل "+p.goal+" تفاحات وانت كسبان 🍎":"Eat "+p.goal+" apples to win"));
+  const N=15,c=el("canvas",{class:"gsnake",width:"300",height:"300"});h.append(c);const g=c.getContext("2d");
+  let sn=[[7,7],[6,7]],d=[1,0],ap=[3,3],ate=0,alive=true,tm;
+  const cnt=el("p",{class:"gscore"},"0 / "+p.goal);h.append(cnt);
+  const pad=el("div",{class:"gpad"});[["⬆️",0,-1],["⬅️",-1,0],["➡️",1,0],["⬇️",0,1]].forEach(([s,dx,dy])=>pad.append(el("button",{onclick:()=>{if(dx!==-d[0]||dy!==-d[1])d=[dx,dy]}},s)));h.append(pad);
+  const kd=e=>{const m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];if(m&&(m[0]!==-d[0]||m[1]!==-d[1]))d=m};document.addEventListener("keydown",kd);
+  function place(){do{ap=[Math.floor(Math.random()*N),Math.floor(Math.random()*N)]}while(sn.some(s=>s[0]===ap[0]&&s[1]===ap[1]))}
+  function draw(){g.fillStyle="#10162f";g.fillRect(0,0,300,300);g.font="16px serif";g.fillText("🍎",ap[0]*20+1,ap[1]*20+17);sn.forEach((s,i)=>{g.fillStyle=i?"#43a047":"#66bb6a";g.beginPath();g.roundRect(s[0]*20+2,s[1]*20+2,16,16,5);g.fill()})}
+  function step(){if(!alive)return;let hd=[sn[0][0]+d[0],sn[0][1]+d[1]];
+   if(hd[0]<0||hd[0]>=N||hd[1]<0||hd[1]>=N||sn.some(s=>s[0]===hd[0]&&s[1]===hd[1])){Snd.oh();sn=[[7,7],[6,7]];d=[1,0];draw();return}
+   sn.unshift(hd);
+   if(hd[0]===ap[0]&&hd[1]===ap[1]){ate++;cnt.textContent=ate+" / "+p.goal;Snd.pop();place();
+    if(ate>=p.goal){alive=false;draw();if(lv<3)winAt(h,"🎉 برافو! الثعبان شبع - خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));else winAt(h,"🏆 بطل! خلصت كل المراحل");return}}else sn.pop();
+   draw()}
+  tm=setInterval(step,p.tm);draw();clean=()=>{alive=false;clearInterval(tm);document.removeEventListener("keydown",kd)}}
+ start(1);return()=>clean()}},
 {emoji:"🎈",ar:"فرقعة البالونات",en:"Balloon pop",mount(h,ln){
+ const P=[{v:1.6,sp:35,goal:12,ch:4},{v:2.0,sp:30,goal:14,ch:3},{v:2.5,sp:25,goal:16,ch:2}];
  const cols=[["#e53935","الحمرا","red"],["#1e88e5","الزرقا","blue"],["#43a047","الخضرا","green"],["#f9a825","الصفرا","yellow"]];
- let ti=Math.floor(Math.random()*4),got=0,over=false,raf,bl=[];
- const lab=el("p",{class:"gscore"});const setLab=()=>lab.innerHTML=(ln==="ar"?"دوس على البالونات ":"Tap the ")+"<span style=color:"+cols[ti][0]+">⬤</span> "+(ln==="ar"?cols[ti][1]:cols[ti][2]);
- h.append(lab);setLab();
- const a=el("div",{class:"garea"});h.append(a);const cnt=el("p",{class:"gscore"},"0 / 12");h.append(cnt);
- function spawn(){const i=Math.floor(Math.random()*4);const b=el("button",{class:"gball",style:"background:"+cols[i][0],onclick:()=>{if(over)return;if(i===ti){b._dead=1;b.remove();got++;cnt.textContent=got+" / 12";Snd.pop();if(got>=12){over=true;winAt(h,"🎉 برافو! فرقعتها كلها");return}if(got%4===0){let n;do{n=Math.floor(Math.random()*4)}while(n===ti);ti=n;setLab()}}else{Snd.oh();b.style.transform="translateX(4px)";setTimeout(()=>b.style.transform="",120)}}},"");
-  b.style.left=(8+Math.random()*Math.max(40,a.clientWidth-64))+"px";b._y=380;a.append(b);bl.push(b)}
- let tk=0;
- function loop(){if(over)return;tk++;if(tk%35===0&&bl.length<8)spawn();
-  bl.forEach(b=>{b._y-=1.6;b.style.top=b._y+"px";if(b._y<-60){b._dead=1;b.remove()}});bl=bl.filter(b=>!b._dead);
-  if(!over)raf=requestAnimationFrame(loop)}
- loop();return()=>{over=true;cancelAnimationFrame(raf)}}},
-{emoji:"🧩",ar:"رتّب الأرقام",en:"Number puzzle",hint:{ar:"رتّب الأرقام من ١ ل٨ زي الصورة 🧩",en:"Order the numbers from 1 to 8"},mount(h,ln){
- h.append(el("p",{class:"badge"},this.hint[ln]));
- const AR="٠١٢٣٤٥٦٧٨";let b=[1,2,3,4,5,6,7,8,0],done=false;
- const nb=z=>[z-3,z+3,z%3?z-1:-1,z%3!==2?z+1:-1].filter(n=>n>=0&&n<9);
- for(let i=0;i<80;i++){const z=b.indexOf(0),ns=nb(z),j=ns[Math.floor(Math.random()*ns.length)];const t=b[z];b[z]=b[j];b[j]=t}
- const grid=el("div",{class:"gslide"});h.append(grid);
- const mv=el("p",{class:"gscore"});let moves=0;const setMv=()=>mv.textContent=(ln==="ar"?"حركات: ":"Moves: ")+moves;h.append(mv);setMv();
- function solved(){for(let i=0;i<8;i++)if(b[i]!==i+1)return false;return true}
- function draw(){grid.innerHTML="";b.forEach((v,i)=>{grid.append(el("button",{class:"gcell"+(v?"":" off"),onclick:()=>{if(done||!v)return;const z=b.indexOf(0);if(!nb(z).includes(i))return;b[z]=v;b[i]=0;moves++;setMv();draw();if(solved()){done=true;winAt(h,"🎉 برافو! رتّبتها كلها في "+moves+" حركة")}}},v?AR[v]:""))})}
- if(solved()){const t=b[8];b[8]=b[7];b[7]=t}
- draw();return()=>{done=true}}},
-{emoji:"🐦",ar:"طير يا عصفور",en:"Fly birdie",hint:{ar:"دوس عشان تطيّر العصفور وعدّي ٦ أعمدة 🐦",en:"Tap to flap and pass 6 pipes"},mount(h,ln){
- h.append(el("p",{class:"badge"},this.hint[ln]));
- const c=el("canvas",{class:"gfly",width:"320",height:"380"});h.append(c);const g=c.getContext("2d");
- let y=190,vy=0,pipes=[],passed=0,over=false,raf,tk=0;
- const cnt=el("p",{class:"gscore"},"0 / 6");h.append(cnt);
- const flap=e=>{e.preventDefault();vy=-4.6;Snd.tick()};c.addEventListener("pointerdown",flap);
- function reset(){y=190;vy=0}
- function loop(){if(over)return;tk++;vy+=0.22;y+=vy;
-  if(tk%90===0){const gp=60+Math.random()*140;pipes.push({x:320,g:gp})}
-  pipes.forEach(p=>p.x-=1.8);pipes=pipes.filter(p=>p.x>-60);
-  pipes.forEach(p=>{if(!p.c&&p.x+46<80){p.c=1;passed++;cnt.textContent=passed+" / 6";Snd.pop();if(passed>=6){over=true;draw();winAt(h,"🎉 برافو! العصفور طار لحد الآخر");return}}});
-  const hit=pipes.some(p=>80<p.x+46&&80+26>p.x&&(y< p.g||y+22>p.g+130));
-  if(y>358||y<0||hit){Snd.oh();reset()}
-  draw();if(!over)raf=requestAnimationFrame(loop)}
- function draw(){g.fillStyle="#0d1b3e";g.fillRect(0,0,320,380);g.fillStyle="#2e7d32";pipes.forEach(p=>{g.fillRect(p.x,0,46,p.g);g.fillRect(p.x,p.g+130,46,380-p.g-130)});g.font="22px serif";g.fillText("🐦",78,y)}
- draw();raf=requestAnimationFrame(loop);return()=>{over=true;cancelAnimationFrame(raf)}}}
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];
+  lvlTag(h,ln,lv);
+  let ti=Math.floor(Math.random()*4),got=0,over=false,raf,bl=[];
+  const lab=el("p",{class:"gscore"});const setLab=()=>lab.innerHTML=(ln==="ar"?"دوس على البالونات ":"Tap the ")+"<span style=color:"+cols[ti][0]+">⬤</span> "+(ln==="ar"?cols[ti][1]:cols[ti][2]);
+  h.append(lab);setLab();
+  const a=el("div",{class:"garea"});h.append(a);const cnt=el("p",{class:"gscore"},"0 / "+p.goal);h.append(cnt);
+  function spawn(){const i=Math.floor(Math.random()*4);const b=el("button",{class:"gball",style:"background:"+cols[i][0],onclick:()=>{if(over)return;if(i===ti){b._dead=1;b.remove();got++;cnt.textContent=got+" / "+p.goal;Snd.pop();
+    if(got>=p.goal){over=true;if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));else winAt(h,"🏆 بطل! فرقعتها كلها");return}
+    if(got%p.ch===0){let n;do{n=Math.floor(Math.random()*4)}while(n===ti);ti=n;setLab()}}else{Snd.oh();b.style.transform="translateX(4px)";setTimeout(()=>b.style.transform="",120)}}},"");
+   b.style.left=(8+Math.random()*Math.max(40,a.clientWidth-64))+"px";b._y=380;a.append(b);bl.push(b)}
+  let tk=0;
+  function loop(){if(over)return;tk++;if(tk%p.sp===0&&bl.length<8)spawn();
+   bl.forEach(b=>{b._y-=p.v;b.style.top=b._y+"px";if(b._y<-60){b._dead=1;b.remove()}});bl=bl.filter(b=>!b._dead);
+   if(!over)raf=requestAnimationFrame(loop)}
+  loop();clean=()=>{over=true;cancelAnimationFrame(raf)}}
+ start(1);return()=>clean()}},
+{emoji:"🧩",ar:"رتّب الأرقام",en:"Number puzzle",mount(h,ln){
+ const P=[{n:3,sh:80},{n:3,sh:160},{n:4,sh:200}];
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const {n,sh}=P[lv-1];const last=n*n-1;
+  const ARN=["١","٢","٣","٤","٥","٦","٧","٨","٩","١٠","١١","١٢","١٣","١٤","١٥"];
+  lvlTag(h,ln,lv);h.append(el("p",{class:"badge"},ln==="ar"?"رتّب الأرقام من ١ لـ"+ARN[last-1]+" 🧩":"Order the numbers 1 to "+last));
+  let b=[...Array(last).keys()].map(i=>i+1).concat([0]),done=false;
+  const nb=z=>[z-n,z+n,z%n?z-1:-1,z%n!==n-1?z+1:-1].filter(x=>x>=0&&x<n*n);
+  for(let i=0;i<sh;i++){const z=b.indexOf(0),ns=nb(z),j=ns[Math.floor(Math.random()*ns.length)];const t=b[z];b[z]=b[j];b[j]=t}
+  if(b.every((v,i)=>i<last?v===i+1:v===0)){const z=b.indexOf(0),j=nb(z)[0];const t=b[z];b[z]=b[j];b[j]=t}
+  const grid=el("div",{class:"gslide"+(n===4?" n4":"")});h.append(grid);
+  const mv=el("p",{class:"gscore"});let moves=0;const setMv=()=>mv.textContent=(ln==="ar"?"حركات: ":"Moves: ")+moves;h.append(mv);setMv();
+  const solved=()=>{for(let i=0;i<last;i++)if(b[i]!==i+1)return false;return true};
+  function draw(){grid.innerHTML="";b.forEach((v,i)=>{grid.append(el("button",{class:"gcell"+(v?"":" off"),onclick:()=>{if(done||!v)return;const z=b.indexOf(0);if(!nb(z).includes(i))return;b[z]=v;b[i]=0;moves++;setMv();draw();
+    if(solved()){done=true;if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1]+" في "+moves+" حركة",()=>start(lv+1));else winAt(h,"🏆 بطل! رتّبتها كلها")}}},v?ARN[v-1]:""))})}
+  draw();clean=()=>{done=true}}
+ start(1);return()=>clean()}},
+{emoji:"🐦",ar:"طير يا عصفور",en:"Fly birdie",mount(h,ln){
+ const P=[{v:1.8,gap:130,goal:6},{v:2.2,gap:118,goal:8},{v:2.6,gap:108,goal:10}];
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];
+  lvlTag(h,ln,lv);h.append(el("p",{class:"badge"},ln==="ar"?"دوس عشان تطيّر العصفور وعدّي "+p.goal+" أعمدة 🐦":"Tap to flap and pass "+p.goal+" pipes"));
+  const c=el("canvas",{class:"gfly",width:"320",height:"380"});h.append(c);const g=c.getContext("2d");
+  let y=190,vy=0,pipes=[],passed=0,over=false,raf,tk=0;
+  const cnt=el("p",{class:"gscore"},"0 / "+p.goal);h.append(cnt);
+  const flap=e=>{e.preventDefault();vy=-4.6;Snd.tick()};c.addEventListener("pointerdown",flap);
+  function reset(){y=190;vy=0}
+  function draw(){g.fillStyle="#0d1b3e";g.fillRect(0,0,320,380);g.fillStyle="#2e7d32";pipes.forEach(pp=>{g.fillRect(pp.x,0,46,pp.g);g.fillRect(pp.x,pp.g+p.gap,46,380-pp.g-p.gap)});g.font="22px serif";g.fillText("🐦",78,y)}
+  function loop(){if(over)return;tk++;vy+=0.22;y+=vy;
+   if(tk%90===0){const gp=60+Math.random()*140;pipes.push({x:320,g:gp})}
+   pipes.forEach(pp=>pp.x-=p.v);pipes=pipes.filter(pp=>pp.x>-60);
+   let won=false;
+   pipes.forEach(pp=>{if(!pp.c&&pp.x+46<80){pp.c=1;passed++;cnt.textContent=passed+" / "+p.goal;Snd.pop();if(passed>=p.goal){won=true}}});
+   if(won){over=true;draw();if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));else winAt(h,"🏆 بطل! العصفور عدّى كل المراحل");return}
+   const hit=pipes.some(pp=>80<pp.x+46&&80+26>pp.x&&(y<pp.g||y+22>pp.g+p.gap));
+   if(y>358||y<0||hit){Snd.oh();reset()}
+   draw();if(!over)raf=requestAnimationFrame(loop)}
+  draw();raf=requestAnimationFrame(loop);clean=()=>{over=true;cancelAnimationFrame(raf)}}
+ start(1);return()=>clean()}}
 ];
 MY_GAMES.forEach(gm=>X.games.push({emoji:gm.emoji,ar:gm.ar,en:gm.en}));
 function init(){const lb=E("langBtn"),old=lb.onclick;lb.onclick=()=>{old();if(openGame>=0)closeGame();show()};
