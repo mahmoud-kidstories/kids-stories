@@ -27,7 +27,7 @@ function drawGen(){const p=E("pGen"),T=t();p.innerHTML="";const w=X.worlds;
  p.append(out,el("p",{class:"badge"},T.note))}
 // ---------- games
 function closeGame(){if(myCleanup){try{myCleanup()}catch(e){}myCleanup=null}X.unmount(E("gameHost"));openGame=-1;gameMode=""}
-function drawGames(){const p=E("pGames"),T=t();p.innerHTML="";if(openGame>=0){const g=X.games[openGame];p.append(el("button",{class:"gback",onclick:()=>{closeGame();drawGames()}},T.back),el("h3",{},g.emoji+" "+g[lang]));if(!gameMode){if(openGame>=KDN){gameMode="solo"}else{p.append(el("p",{class:"badge"},T.howPlay),el("div",{class:"xrow"},el("button",{class:"primary",onclick:()=>{gameMode="solo";drawGames()}},T.solo),el("button",{class:"primary",onclick:()=>{gameMode="duo";drawGames()}},T.duo)));return}}p.append(el("div",{id:"gameHost"}));if(openGame<KDN)X.mountGame(E("gameHost"),openGame,lang,gameMode);else myCleanup=MY_GAMES[openGame-KDN].mount(E("gameHost"),lang);return}
+function drawGames(){const p=E("pGames"),T=t();p.innerHTML="";if(openGame>=0){const g=X.games[openGame];p.append(el("button",{class:"gback",onclick:()=>{closeGame();drawGames()}},T.back),el("h3",{},g.emoji+" "+g[lang]));if(!gameMode){if(openGame>=KDN||!(OLD[openGame]&&OLD[openGame].duo)){gameMode="solo"}else{p.append(el("p",{class:"badge"},T.howPlay),el("div",{class:"xrow"},el("button",{class:"primary",onclick:()=>{gameMode="solo";drawGames()}},T.solo),el("button",{class:"primary",onclick:()=>{gameMode="duo";drawGames()}},T.duo)));return}}p.append(el("div",{id:"gameHost"}));if(openGame<KDN){if(OLD[openGame])myCleanup=OLD[openGame].mount(E("gameHost"),lang,gameMode);else X.mountGame(E("gameHost"),openGame,lang,gameMode)}else myCleanup=MY_GAMES[openGame-KDN].mount(E("gameHost"),lang);return}
  const tile=(g,i)=>el("button",{class:"gt",onclick:()=>{openGame=i;drawGames()}},el("span",{class:"gh",onclick:e=>{e.stopPropagation();favG=favG.includes(i)?favG.filter(x=>x!==i):[...favG,i];localStorage.favGames=JSON.stringify(favG);drawGames()}},favG.includes(i)?"❤️":"🤍"),el("span",{class:"ge"},g.emoji),g[lang]);
  const fg=favG.filter(i=>X.games[i]);if(fg.length)p.append(el("h3",{},T.fav),el("div",{class:"gtiles"},fg.map(i=>tile(X.games[i],i))));
  p.append(el("h3",{},T.games),el("div",{class:"gtiles"},X.games.map((g,i)=>tile(g,i))))}
@@ -167,6 +167,158 @@ const MY_GAMES=[
  start(1);return()=>clean()}}
 ];
 MY_GAMES.forEach(gm=>X.games.push({emoji:gm.emoji,ar:gm.ar,en:gm.en}));
+// ---------- old games renewed (same spirit, polished, with levels)
+function endBox(h,txt,btn,fn){const w=el("div",{},el("div",{class:"kd-win"},txt));if(btn)w.append(el("button",{class:"gnext",onclick:fn},btn));h.append(w)}
+const OLD_GAMES=[
+{key:"ألغاز سريعة",duo:false,mount(h,ln){
+ const P=[{mx:5,sub:false,q:5},{mx:9,sub:false,q:5},{mx:9,sub:true,q:5}];
+ const D=["٠","١","٢","٣","٤","٥","٦","٧","٨","٩"];
+ const ard=n=>String(n).split("").map(c=>D[+c]).join("");
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];
+  lvlTag(h,ln,lv);h.append(el("p",{class:"badge"},ln==="ar"?"جاوب صح على "+p.q+" أسئلة 🧩":"Answer "+p.q+" questions right"));
+  const cnt=el("p",{class:"gscore"},"0 / "+p.q);h.append(cnt);
+  const qEl=el("div",{class:"gq"});h.append(qEl);
+  const opts=el("div",{class:"gopt"});h.append(opts);
+  let got=0,over=false,tm;
+  function q(){
+   let a,b,ans,txt;
+   if(p.sub&&Math.random()<.5){a=2+Math.floor(Math.random()*p.mx);b=1+Math.floor(Math.random()*a);ans=a-b;txt=a+" − "+b}
+   else{a=1+Math.floor(Math.random()*p.mx);b=1+Math.floor(Math.random()*(p.mx+1-a));ans=a+b;txt=a+" + "+b}
+   qEl.textContent=(ln==="ar"?txt.split(" ").map(x=>/^\d+$/.test(x)?ard(+x):x).join(" "):txt)+" = ؟";
+   const set=new Set([ans]);let guard=0;while(set.size<3&&guard++<50){const v=ans+Math.floor(Math.random()*5)-2;if(v>=0)set.add(v)}
+   const arr=[...set].sort(()=>Math.random()-.5);opts.innerHTML="";
+   arr.forEach(v=>{const b2=el("button",{onclick:()=>{if(over)return;
+    if(v===ans){Snd.pop();got++;cnt.textContent=got+" / "+p.q;
+     if(got>=p.q){over=true;qEl.textContent="";opts.innerHTML="";
+      if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));else winAt(h,"🏆 بطل! عقلك سريع")}
+     else q()}
+    else{Snd.oh();b2.classList.add("shake");tm=setTimeout(()=>b2.classList.remove("shake"),320)}}},ln==="ar"?ard(v):""+v);opts.append(b2)})}
+  q();clean=()=>{over=true;clearTimeout(tm)}}
+ start(1);return()=>clean()}},
+{key:"اضرب الفار",duo:false,mount(h,ln){
+ const P=[{vis:950,goal:10},{vis:720,goal:14},{vis:560,goal:18}];
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];
+  lvlTag(h,ln,lv);h.append(el("p",{class:"badge"},ln==="ar"?"اضرب الفار "+p.goal+" مرة 🐹":"Whack the mole "+p.goal+" times"));
+  const cnt=el("p",{class:"gscore"},"0 / "+p.goal);h.append(cnt);
+  const grid=el("div",{class:"gholes"});h.append(grid);
+  let got=0,over=false,t1,t2,cur=-1;const holes=[];
+  for(let i=0;i<9;i++){const b=el("button",{class:"ghole",onclick:()=>{if(over||i!==cur)return;cur=-1;b.textContent="";got++;cnt.textContent=got+" / "+p.goal;Snd.pop();
+   if(got>=p.goal){over=true;clearTimeout(t1);clearTimeout(t2);
+    if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));else winAt(h,"🏆 بطل! مسكته كل مرة")}}},"");
+   holes.push(b);grid.append(b)}
+  function tick(){if(over)return;
+   let n;do{n=Math.floor(Math.random()*9)}while(n===cur);cur=n;holes[cur].textContent="🐹";
+   t1=setTimeout(()=>{if(!over&&cur>=0){holes[cur].textContent="";cur=-1}},p.vis);
+   t2=setTimeout(tick,p.vis+220)}
+  tick();clean=()=>{over=true;clearTimeout(t1);clearTimeout(t2)}}
+ start(1);return()=>clean()}},
+{key:"ذاكرة الحيوانات",duo:true,mount(h,ln,mode){
+ const P=[{c:6,cols:4},{c:8,cols:4},{c:10,cols:5}];
+ const EM=["🐰","🦁","🐱","🐶","🐸","🐵","🦊","🐼","🐷","🐔"];
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];const duo=mode==="duo";
+  if(!duo)lvlTag(h,ln,lv);
+  h.append(el("p",{class:"badge"},duo?(ln==="ar"?"اتناوبوا، اللي يلاقي كروت متشابهة أكتر يكسب 🎴":"Take turns, most pairs wins"):(ln==="ar"?"افتكر مكان الحيوانات وطابقهم 🎴":"Match the animal pairs")));
+  const sc=el("p",{class:"gscore"});h.append(sc);
+  const pool=EM.slice(0,p.c);const cards=[...pool,...pool].sort(()=>Math.random()-.5);
+  const grid=el("div",{class:"gmem",style:"grid-template-columns:repeat("+p.cols+",1fr)"});h.append(grid);
+  let open=[],lock=false,done=0,moves=0,pairs=[0,0],turn=0,tm;
+  const setSc=()=>sc.textContent=duo?("👤 "+pairs[0]+" : "+pairs[1]+" 👥"):(ln==="ar"?"المحاولات: "+moves:"Moves: "+moves);
+  setSc();
+  cards.forEach(a=>{const b=el("button",{class:"gcard",onclick:()=>{
+   if(lock||b._ok||b._open)return;
+   Snd.tick();b._open=1;b.textContent=a;b.classList.add("open");open.push({b,a});
+   if(open.length===2){moves++;lock=true;const o1=open[0],o2=open[1];
+    if(o1.a===o2.a){tm=setTimeout(()=>{o1.b._ok=o2.b._ok=1;o1.b.classList.add("ok");o2.b.classList.add("ok");Snd.pop();done++;pairs[duo?turn:0]++;open=[];lock=false;setSc();
+     if(done===p.c){
+      if(duo){const w=pairs[0]===pairs[1]?"تعادل 🤝":(pairs[0]>pairs[1]?"اللاعب الأول كسب 🎉":"اللاعب التاني كسب 🎉");endBox(h,"🎉 "+w+" ("+pairs[0]+" : "+pairs[1]+")","🔁 العبوا تاني",()=>start(1))}
+      else if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1]+" في "+moves+" محاولة",()=>start(lv+1));
+      else winAt(h,"🏆 بطل! ذاكرة حديد")}},420)}
+    else{tm=setTimeout(()=>{[o1,o2].forEach(o=>{o.b._open=0;o.b.textContent="";o.b.classList.remove("open")});open=[];lock=false;if(duo)turn=1-turn;setSc()},820)}
+    setSc()}}},"");
+   grid.append(b)});
+  clean=()=>clearTimeout(tm)}
+ start(1);return()=>clean()}},
+{key:"سيمون",duo:false,mount(h,ln){
+ const P=[{st:2,tg:5,tm:640},{st:3,tg:6,tm:540},{st:4,tg:7,tm:460}];
+ const C=[["#e53935",261],["#1e88e5",329],["#43a047",392],["#f9a825",523]];
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";const p=P[lv-1];
+  lvlTag(h,ln,lv);
+  const msg=el("p",{class:"badge"},ln==="ar"?"اسمع وشوف الترتيب وكرره ورايا 🎵":"Watch the pattern and repeat it");
+  h.append(msg);
+  const cnt=el("p",{class:"gscore"});h.append(cnt);
+  const grid=el("div",{class:"gsim"});h.append(grid);
+  let seq=[],pos=0,play=false,over=false,tms=[];
+  const later=(f,ms)=>{const t=setTimeout(f,ms);tms.push(t)};
+  const pads=C.map((cc,i)=>{const b=el("button",{class:"gsp",style:"background:"+cc[0],onclick:()=>press(i)},"");grid.append(b);return b});
+  const setCnt=()=>cnt.textContent=(ln==="ar"?"الطول: ":"Length: ")+seq.length+" / "+p.tg;
+  function lit(i,ms){pads[i].classList.add("lit");Snd.tone(C[i][1],Math.max(.12,ms/1000*.9),"sine",.18);later(()=>pads[i].classList.remove("lit"),ms)}
+  function playSeq(){play=true;pos=0;seq.forEach((s,k)=>later(()=>lit(s,p.tm*.55),400+k*p.tm));later(()=>{play=false},400+seq.length*p.tm)}
+  function press(i){if(over||play)return;lit(i,220);
+   if(i===seq[pos]){pos++;
+    if(pos===seq.length){
+     if(seq.length>=p.tg){over=true;Snd.pop();
+      if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));else winAt(h,"🏆 بطل! ودنك موسيقية");return}
+     Snd.pop();later(()=>{seq.push(Math.floor(Math.random()*4));setCnt();playSeq()},750)}}
+   else{Snd.oh();msg.textContent=ln==="ar"?"قريب! اسمعها تاني 👂":"Close! Listen again 👂";
+    later(()=>{msg.textContent=ln==="ar"?"اسمع وشوف الترتيب وكرره ورايا 🎵":"Watch the pattern and repeat it";playSeq()},850)}}
+  for(let k=0;k<p.st;k++)seq.push(Math.floor(Math.random()*4));setCnt();later(playSeq,600);
+  clean=()=>{over=true;tms.forEach(clearTimeout)}}
+ start(1);return()=>clean()}},
+{key:"إكس أو",duo:true,mount(h,ln,mode){
+ const duo=mode==="duo";
+ let clean=()=>{};
+ function start(lv){clean();h.innerHTML="";
+  if(!duo)lvlTag(h,ln,lv);
+  h.append(el("p",{class:"badge"},duo?(ln==="ar"?"العبوا ❌ و ⭕ بالدور":"Take turns, ❌ starts"):(ln==="ar"?["سهل 🌱","أصعب 🌿","تحدي 🌳"][lv-1]+" · إنت ❌":["Easy 🌱","Medium 🌿","Hard 🌳"][lv-1]+" · you are ❌")));
+  const st=el("p",{class:"gscore"});h.append(st);
+  const grid=el("div",{class:"gxo"});h.append(grid);
+  let b=Array(9).fill(""),over=false,tm,xTurn=true;
+  const W=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+  const winOf=s=>{for(const w of W)if(w.every(i=>b[i]===s))return w;return null};
+  const full=()=>b.every(x=>x);
+  const cells=[];
+  const setSt=()=>st.textContent=duo?(xTurn?"دور ❌":"دور ⭕"):(ln==="ar"?"دورك يا بطل":"Your turn");
+  function mark(i,s){b[i]=s;cells[i].textContent=s==="X"?"❌":"⭕";cells[i].classList.add("mark")}
+  function finish(kind){
+   over=true;
+   if(duo){
+    if(kind==="X"||kind==="O")endBox(h,"🎉 كسبان "+(kind==="X"?"❌":"⭕")+"!","🔁 العبوا تاني",()=>start(1));
+    else endBox(h,"🤝 تعادل!","🔁 العبوا تاني",()=>start(1));return}
+   if(kind==="X"){Snd.pop();
+    if(lv<3)winAt(h,"🎉 برافو! خلصت المرحلة "+LVN[lv-1],()=>start(lv+1));
+    else winAt(h,"🏆 بطل! كسبت التحدي")}
+   else if(kind==="draw"&&lv===3)winAt(h,"🏆 بطل! تعادلت مع أصعب مرحلة");
+   else if(kind==="draw")endBox(h,"🤝 تعادل! قريب","🔁 جرب تاني",()=>start(lv));
+   else endBox(h,"😅 الكمبيوتر كسب، جرب تاني 💪","🔁 جرب تاني",()=>start(lv))}
+  function mm(oT){if(winOf("O"))return 1;if(winOf("X"))return -1;if(full())return 0;let r=oT?-2:2;
+   for(let i=0;i<9;i++)if(!b[i]){b[i]=oT?"O":"X";const s=mm(!oT);b[i]="";r=oT?Math.max(r,s):Math.min(r,s)}return r}
+  function ai(){
+   const empty=b.map((v,i)=>v?-1:i).filter(i=>i>=0);if(!empty.length)return -1;
+   if(lv===1)return empty[Math.floor(Math.random()*empty.length)];
+   for(const s of["O","X"])for(const w of W){const vs=w.map(i=>b[i]);if(vs.filter(v=>v===s).length===2&&vs.includes(""))return w[vs.indexOf("")]}
+   if(lv===3){let bv=-2,bi=empty[0];for(const i of empty){b[i]="O";const s=mm(false);b[i]="";if(s>bv){bv=s;bi=i}}return bi}
+   if(b[4]==="")return 4;return empty[Math.floor(Math.random()*empty.length)]}
+  function afterMove(){
+   if(winOf("X"))return finish("X");
+   if(winOf("O"))return finish("O");
+   if(full())return finish("draw");
+   if(!duo){const i=ai();if(i>=0){mark(i,"O");Snd.tick();
+    if(winOf("O"))return finish("O");
+    if(full())return finish("draw")}}
+   else xTurn=!xTurn;
+   setSt()}
+  for(let i=0;i<9;i++){const c=el("button",{class:"gxc",onclick:()=>{if(over||b[i])return;
+   mark(i,duo?(xTurn?"X":"O"):"X");Snd.tick();
+   if(duo)afterMove();else{st.textContent="...";tm=setTimeout(afterMove,360)}}},"");
+   cells.push(c);grid.append(c)}
+  setSt();
+  clean=()=>{over=true;clearTimeout(tm)}}
+ start(1);return()=>clean()}}];
+const OLD={};OLD_GAMES.forEach(g=>{const i=X.games.findIndex(x=>x.ar===g.key);if(i>=0)OLD[i]=g});
 function init(){const lb=E("langBtn"),old=lb.onclick;lb.onclick=()=>{old();if(openGame>=0)closeGame();show()};
  if(localStorage.night==="1")document.body.classList.add("kd-night");const m=location.hash.match(/tab=(\d)/);if(m)tab=+m[1];show()}
 document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#gameHost button"))Snd.tick()},true);
