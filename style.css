@@ -62,3 +62,14 @@ body.kd-night{--bg:#0a0a14;--card:#14121f;--ink:#c9c5de;--acc:#b9a6ff}
 .pinb input{font-size:22px;text-align:center;letter-spacing:8px}
 .gback{display:block;width:100%;margin:0 0 8px;padding:14px;font-size:20px;font-weight:700;border-radius:14px;background:#ffd54a;color:#10162f;border:none;box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .gback:active{transform:translateY(1px)}
+.garea{position:relative;height:370px;overflow:hidden;background:#0d1b3e;border-radius:16px;touch-action:none;margin:6px 0}
+.gbask{position:absolute;bottom:8px;left:136px;font-size:40px;line-height:1}
+.gfruit{position:absolute;top:-30px;font-size:28px;line-height:1}
+.gball{position:absolute;width:52px;height:62px;border:none;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;font-size:0;box-shadow:inset -6px -8px 0 rgba(0,0,0,.18)}
+.gscore{text-align:center;font-weight:700;font-size:18px;margin:4px 0}
+.gsnake,.gfly{display:block;margin:6px auto;border-radius:14px;max-width:100%;touch-action:none}
+.gpad{display:flex;gap:10px;justify-content:center;margin:8px 0}
+.gpad button{font-size:26px;padding:10px 18px;border-radius:12px;border:none;background:#22305e;color:#fff}
+.gslide{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:320px;margin:6px auto}
+.gcell{aspect-ratio:1;font-size:34px;font-weight:700;border:none;border-radius:14px;background:#ffd54a;color:#10162f}
+.gcell.off{background:transparent;pointer-events:none}
