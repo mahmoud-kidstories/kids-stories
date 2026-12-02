@@ -8,7 +8,7 @@ const t=()=>L[lang];
 function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="class")e.className=v;else if(k.startsWith("on"))e[k]=v;else e.setAttribute(k,v)}kids.flat().forEach(c=>e.append(c));return e}
 const Snd={ctx:null,on(){return localStorage.snd!=="0"},ac(){try{if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state==="suspended")this.ctx.resume();return this.ctx}catch(e){return null}},tone(f,d,ty,g,w){if(!this.on())return;const c=this.ac();if(!c)return;try{d=d||.12;ty=ty||"sine";g=g||.12;w=w||0;const o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=f;const t0=c.currentTime+w;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.01);v.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(v);v.connect(c.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}},tick(){this.tone(660,.07,"sine",.06)},pop(){this.tone(540,.09,"triangle",.1);this.tone(810,.1,"triangle",.09,.07)},win(){const fs=[523,659,784,1047];for(let i=0;i<fs.length;i++)this.tone(fs[i],.18,"triangle",.13,i*.1)},oh(){this.tone(240,.18,"sine",.08);this.tone(190,.24,"sine",.07,.1)}};
 function nav(){const n=E("nav");n.innerHTML="";t().nav.forEach((x,i)=>n.append(el("button",{class:i===tab?"on":"",onclick:()=>{tab=i;if(i!==2&&openGame>=0)closeGame();show()}},x)))}
-function show(){["pStories","pGen","pGames","pAnim","pSet"].forEach((id,i)=>E(id).hidden=i!==tab);if(tab===0&&window.__render)window.__render();nav();if(tab===1)drawGen();if(tab===2)drawGames();if(tab===3)drawAnim();if(tab===4)drawSet();document.body.classList.toggle("kd-night",localStorage.night==="1")}
+function show(){if(tab!==3&&(animSt||animToken)){animSt=null;animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}}["pStories","pGen","pGames","pAnim","pSet"].forEach((id,i)=>E(id).hidden=i!==tab);if(tab===0&&window.__render)window.__render();nav();if(tab===1)drawGen();if(tab===2)drawGames();if(tab===3)drawAnim();if(tab===4)drawSet();document.body.classList.toggle("kd-night",localStorage.night==="1")}
 // ---------- generator
 function pickVoice(){const vs=speechSynthesis.getVoices();const egy=vs.find(v=>/ar[-_]EG/i.test(v.lang));if(egy)return[egy,"egy"];const ar=vs.find(v=>/^ar/i.test(v.lang));return[ar||null,ar?"ar":"none"]}
 let msg="";
@@ -331,27 +331,51 @@ const ANIM_STORIES=[
  {chars:[["🐰",46,72,"a-hop",54],["🌠",60,30,"a-fall",44],["⭐",20,18,"a-tw",26],["🌙",80,72,"a-float",40]],ar:"فجأة شاف نجمة صغيرة بتنزل من السما بسرعة! قال: يا طرّي!",en:"Suddenly he saw a little star falling from the sky!"},
  {chars:[["🐰",42,70,"a-sway",56],["⭐",58,62,"a-float",30],["⭐",20,18,"a-tw",24],["🌙",80,20,"a-float",38]],ar:"أرنب جري بسرعة ومسك النجمة الصغيرة وحطها في إيده الدافية.",en:"Bunny ran fast, caught the little star, and held it in his warm paw."},
  {chars:[["🐰",30,74,"a-hop",50],["⭐",55,30,"a-rise",30],["🌙",78,18,"a-float",40],["❤️",50,55,"a-tw",26]],ar:"النجمة طارت تشكره ورجعت للسما تلمع من تاني، وأرنب نام مبسوط. 🌙 النهاية",en:"The star flew back up to shine again, and Bunny slept happy. The end."}]},
-{emoji:"🦆",ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
+{emoji:"🦆",girl:true,ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
  {chars:[["🦆",40,68,"a-swim",54],["☀️",78,14,"a-rise",44],["☁️",22,16,"a-fly",34]],ar:"الصبح بدري، بطة صحيت مبسوطة ونزلت البحر تلعب.",en:"Early in the morning, Ducky woke up happy and went to the sea."},
  {chars:[["🦆",36,68,"a-swim",54],["🐟",64,78,"a-hop",34],["☀️",78,14,"a-float",40],["☁️",22,16,"a-fly",34]],ar:"سمكة صغيرة طلعت من المية وقالت: صباح الخير يا بطة!",en:"A little fish jumped up and said: good morning, Ducky!"},
  {chars:[["🦆",34,66,"a-swim",52],["🐟",62,76,"a-swim",32],["🫧",50,60,"a-rise",22],["🫧",72,64,"a-rise",18],["☀️",78,14,"a-float",40]],ar:"لعبوا مع بعض وعملوا دوائر وفقعات في المية الدافية.",en:"They played together, making circles and bubbles in the warm water."},
  {chars:[["🦆",30,66,"a-swim",50],["🌅",76,16,"a-float",46],["🏠",72,72,"a-sway",40],["❤️",52,54,"a-tw",26]],ar:"وبعد يوم حلو، بطة رجعت بيتها وهي بتغني. النهاية 🎵",en:"After a lovely day, Ducky went home singing. The end."}]}
 ];
-let animSt=null;
-function drawAnim(){const p=E("pAnim");p.innerHTML="";
- if(animSt===null){p.append(el("p",{class:"badge"},lang==="ar"?"حواديت جديدة بشخصيات بتتحرك قدامك 🎬":"New stories with moving characters"));
+let animSt=null,animTimer=null,animToken=null;
+function narrVoice(girl){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){return[null,"none"]}
+ const pref=vs.filter(v=>lang==="ar"?/^ar/i.test(v.lang):/^en/i.test(v.lang));
+ if(!pref.length)return[null,"none"];
+ const fem=pref.find(v=>/female|salma|layla|laila|amira|huda|hoda|mariam|zariyah|aria/i.test(v.name));
+ const male=pref.find(v=>/maged|tarek|tarik|hamed|youssef|amr|male/i.test(v.name)&&!/female/i.test(v.name));
+ const egy=pref.find(v=>/ar[-_]EG/i.test(v.lang));
+ const v=girl?(fem||egy||pref[0]):(male||egy||pref[pref.length-1]||pref[0]);
+ return[v,"ok"]}
+function animNext(){if(!animSt)return;const st=ANIM_STORIES[animSt.i];if(animSt.sc>=st.scenes.length-1){animSt.playing=false;drawAnim();return}animSt.sc++;drawAnim()}
+function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}
+ if(animSt===null){p.append(el("p",{class:"badge"},lang==="ar"?"حواديت بتتحرك وبتتقال بصوت لوحدها 🎬🔊":"Stories that move and read themselves aloud"));
   const g=el("div",{class:"gtiles"});
-  ANIM_STORIES.forEach((s,i)=>g.append(el("button",{class:"gt",onclick:()=>{animSt={i,sc:0};drawAnim()}},el("span",{class:"ge"},s.emoji),el("span",{class:"gn"},lang==="ar"?s.ar:s.en))));
+  ANIM_STORIES.forEach((s,i)=>g.append(el("button",{class:"gt",onclick:()=>{animSt={i,sc:0,playing:true};drawAnim()}},el("span",{class:"ge"},s.emoji),el("span",{class:"gn"},lang==="ar"?s.ar:s.en))));
   p.append(g);return}
  const st=ANIM_STORIES[animSt.i],sc=st.scenes[animSt.sc],last=animSt.sc===st.scenes.length-1;
- p.append(el("button",{class:"gback",onclick:()=>{animSt=null;drawAnim()}},t().back),el("h3",{},st.emoji+" "+(lang==="ar"?st.ar:st.en)));
+ p.append(el("button",{class:"gback",onclick:()=>{animSt=null;drawAnim()}},t().back),el("h3",{},st.emoji+" "+(lang==="ar"?st.ar:st.en)),el("span",{class:"badge"},(animSt.sc+1)+" / "+st.scenes.length));
  const stage=el("div",{class:"astage",style:"background:"+st.bg});
  sc.chars.forEach(c=>{const[e,x,y,a,fs]=c;stage.append(el("span",{class:"achar "+a,style:"left:"+x+"%;top:"+y+"%;font-size:"+fs+"px"},e))});
  p.append(stage);
  p.append(el("p",{class:"atext"},lang==="ar"?sc.ar:sc.en));
  const row=el("div",{class:"xrow",style:"justify-content:center;margin-top:10px"});
+ row.append(el("button",{class:"chip",onclick:()=>{animSt.playing=!animSt.playing;Snd.tick();drawAnim()}},animSt.playing?"⏸":"▶"));
  if(animSt.sc>0)row.append(el("button",{class:"chip",onclick:()=>{animSt.sc--;drawAnim();Snd.tick()}},lang==="ar"?"⏪ اللي فات":"⏪ Back"));
  row.append(el("button",{class:"primary",onclick:()=>{Snd.pop();if(last){animSt=null}else{animSt.sc++}drawAnim()}},last?(lang==="ar"?"🔁 من الأول":"🔁 Again"):(lang==="ar"?"⏩ اللي بعدها":"⏩ Next")));
- p.append(row)}
+ p.append(row);
+ if(animSt.playing){
+  const txt=lang==="ar"?sc.ar:sc.en,token={};animToken=token;
+  const go=()=>{if(animToken!==token)return;animNext()};
+  let spoken=false;
+  try{const[v,kind]=narrVoice(!!st.girl);
+   if(kind==="ok"){const u=new SpeechSynthesisUtterance(txt);
+    if(v)u.voice=v;u.lang=v?v.lang:(lang==="ar"?"ar-EG":"en-US");
+    u.rate=0.95;u.pitch=st.girl?1.2:0.95;
+    u.onend=()=>{animTimer=setTimeout(go,700)};u.onerror=go;
+    speechSynthesis.speak(u);spoken=true;
+    animTimer=setTimeout(go,Math.min(16000,Math.max(5000,txt.length*110))+2000)}
+  }catch(e){}
+  if(!spoken)animTimer=setTimeout(go,4500)}
+}
 
 return{init,show}})();
