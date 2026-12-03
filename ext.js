@@ -326,12 +326,12 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#ga
  const _st=window.setTimer;
 // ---------- animated stories (new tab, self-contained)
 const ANIM_STORIES=[
-{emoji:"🐰",ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
+{emoji:"🐰",imgs:["anim/1-anim-b1.webp","anim/2-anim-b2.webp","anim/3-anim-b3.webp","anim/4-anim-b4.webp"],ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
  {chars:[["🐰",46,72,"a-hop",54],["⭐",20,18,"a-tw",26],["⭐",70,12,"a-tw",20],["⭐",85,28,"a-tw",22],["🌙",80,72,"a-float",40]],ar:"في ليلة هادية، كان أرنب قاعد في الجنينة بيبص للسما الجميلة.",en:"On a quiet night, Bunny sat in the garden looking at the beautiful sky."},
  {chars:[["🐰",46,72,"a-hop",54],["🌠",60,30,"a-fall",44],["⭐",20,18,"a-tw",26],["🌙",80,72,"a-float",40]],ar:"فجأة شاف نجمة صغيرة بتنزل من السما بسرعة! قال: يا طرّي!",en:"Suddenly he saw a little star falling from the sky!"},
  {chars:[["🐰",42,70,"a-sway",56],["⭐",58,62,"a-float",30],["⭐",20,18,"a-tw",24],["🌙",80,20,"a-float",38]],ar:"أرنب جري بسرعة ومسك النجمة الصغيرة وحطها في إيده الدافية.",en:"Bunny ran fast, caught the little star, and held it in his warm paw."},
  {chars:[["🐰",30,74,"a-hop",50],["⭐",55,30,"a-rise",30],["🌙",78,18,"a-float",40],["❤️",50,55,"a-tw",26]],ar:"النجمة طارت تشكره ورجعت للسما تلمع من تاني، وأرنب نام مبسوط. 🌙 النهاية",en:"The star flew back up to shine again, and Bunny slept happy. The end."}]},
-{emoji:"🦆",girl:true,ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
+{emoji:"🦆",girl:true,imgs:["anim/5-anim-d1.webp","anim/6-anim-d2.webp","anim/7-anim-d3.webp","anim/8-anim-d4.webp"],ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
  {chars:[["🦆",40,68,"a-swim",54],["☀️",78,14,"a-rise",44],["☁️",22,16,"a-fly",34]],ar:"الصبح بدري، بطة صحيت مبسوطة ونزلت البحر تلعب.",en:"Early in the morning, Ducky woke up happy and went to the sea."},
  {chars:[["🦆",36,68,"a-swim",54],["🐟",64,78,"a-hop",34],["☀️",78,14,"a-float",40],["☁️",22,16,"a-fly",34]],ar:"سمكة صغيرة طلعت من المية وقالت: صباح الخير يا بطة!",en:"A little fish jumped up and said: good morning, Ducky!"},
  {chars:[["🦆",34,66,"a-swim",52],["🐟",62,76,"a-swim",32],["🫧",50,60,"a-rise",22],["🫧",72,64,"a-rise",18],["☀️",78,14,"a-float",40]],ar:"لعبوا مع بعض وعملوا دوائر وفقعات في المية الدافية.",en:"They played together, making circles and bubbles in the warm water."},
@@ -350,12 +350,16 @@ function animNext(){if(!animSt)return;const st=ANIM_STORIES[animSt.i];if(animSt.
 function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}
  if(animSt===null){p.append(el("p",{class:"badge"},lang==="ar"?"حواديت بتتحرك وبتتقال بصوت لوحدها 🎬🔊":"Stories that move and read themselves aloud"));
   const g=el("div",{class:"gtiles"});
-  ANIM_STORIES.forEach((s,i)=>g.append(el("button",{class:"gt",onclick:()=>{animSt={i,sc:0,playing:true};drawAnim()}},el("span",{class:"ge"},s.emoji),el("span",{class:"gn"},lang==="ar"?s.ar:s.en))));
+  ANIM_STORIES.forEach((s,i)=>{const b=el("button",{class:"gt",onclick:()=>{animSt={i,sc:0,playing:true};drawAnim()}});
+   if(s.imgs)b.append(el("img",{class:"gt-img",src:s.imgs[0],loading:"lazy"}));else b.append(el("span",{class:"ge"},s.emoji));
+   b.append(el("span",{class:"gn"},s.emoji+" "+(lang==="ar"?s.ar:s.en)));g.append(b)});
   p.append(g);return}
  const st=ANIM_STORIES[animSt.i],sc=st.scenes[animSt.sc],last=animSt.sc===st.scenes.length-1;
  p.append(el("button",{class:"gback",onclick:()=>{animSt=null;drawAnim()}},t().back),el("h3",{},st.emoji+" "+(lang==="ar"?st.ar:st.en)),el("span",{class:"badge"},(animSt.sc+1)+" / "+st.scenes.length));
- const stage=el("div",{class:"astage",style:"background:"+st.bg});
- sc.chars.forEach(c=>{const[e,x,y,a,fs]=c;stage.append(el("span",{class:"achar "+a,style:"left:"+x+"%;top:"+y+"%;font-size:"+fs+"px"},e))});
+ const stage=el("div",{class:"astage aimgwrap"});
+ if(st.imgs){stage.append(el("img",{class:"aimg"+(animSt.sc%2?" rev":""),src:st.imgs[animSt.sc],alt:""}));
+  const nxt=st.imgs[animSt.sc+1];if(nxt){const pi=new Image();pi.src=nxt}}
+ else{stage.style.background=st.bg;sc.chars.forEach(c=>{const[e,x,y,a,fs]=c;stage.append(el("span",{class:"achar "+a,style:"left:"+x+"%;top:"+y+"%;font-size:"+fs+"px"},e))})}
  p.append(stage);
  p.append(el("p",{class:"atext"},lang==="ar"?sc.ar:sc.en));
  const row=el("div",{class:"xrow",style:"justify-content:center;margin-top:10px"});
