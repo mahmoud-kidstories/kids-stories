@@ -180,3 +180,11 @@ header h1{text-shadow:0 2px 18px rgba(255,183,77,.25)}
 .gtiles .gt{transition:transform .15s ease,box-shadow .2s ease}
 .gtiles .gt:active{transform:scale(.95)}
 .astage{box-shadow:inset 0 0 60px rgba(0,0,0,.25),0 10px 30px rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.08)}
+
+/* illustrated animated scenes */
+.aimgwrap{padding:0;height:auto;aspect-ratio:3/2;background:#0d1228}
+.aimg{width:100%;height:100%;object-fit:cover;display:block;animation:kenburns 9s ease-in-out infinite alternate;will-change:transform}
+.aimg.rev{animation-direction:alternate-reverse}
+@keyframes kenburns{from{transform:scale(1.03) translate(0,0)}to{transform:scale(1.14) translate(-1.5%,-2%)}}
+.gt-img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:12px;display:block;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){.aimg{animation:none}}
