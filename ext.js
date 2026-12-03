@@ -336,6 +336,17 @@ const ANIM_STORIES=[
  {chars:[["🦆",36,68,"a-swim",54],["🐟",64,78,"a-hop",34],["☀️",78,14,"a-float",40],["☁️",22,16,"a-fly",34]],ar:"سمكة صغيرة طلعت من المية وقالت: صباح الخير يا بطة!",en:"A little fish jumped up and said: good morning, Ducky!"},
  {chars:[["🦆",34,66,"a-swim",52],["🐟",62,76,"a-swim",32],["🫧",50,60,"a-rise",22],["🫧",72,64,"a-rise",18],["☀️",78,14,"a-float",40]],ar:"لعبوا مع بعض وعملوا دوائر وفقعات في المية الدافية.",en:"They played together, making circles and bubbles in the warm water."},
  {chars:[["🦆",30,66,"a-swim",50],["🌅",76,16,"a-float",46],["🏠",72,72,"a-sway",40],["❤️",52,54,"a-tw",26]],ar:"وبعد يوم حلو، بطة رجعت بيتها وهي بتغني. النهاية 🎵",en:"After a lovely day, Ducky went home singing. The end."}]}
+,
+{emoji:"🐢",imgs:["anim/25-anim3d-t1.webp", "anim/26-anim3d-t2.webp", "anim/27-anim3d-t3.webp", "anim/28-anim3d-t4.webp"],snd:["anim/33-na-t1.mp3", "anim/34-na-t2.mp3", "anim/35-na-t3.mp3", "anim/36-na-t4.mp3"],ar:"سلمونة والأرنب المغرور",en:"Tortoise and the proud Hare",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
+ {chars:[],ar:"كان أرنب بيتفاخر قدام كل حيوانات الغابة: أنا أسرع حد هنا! سمعته سلحفاة صغيرة وقالت بثقة: وأنا أقدر أسبقك!",en:"Hare boasted he was the fastest in the forest. A little tortoise said calmly: I can beat you!"},
+ {chars:[],ar:"بدأ السباق! أرنب جري بسرعة البرق وسبق بمسافة كبيرة جدا، وسلمونة ماشية بخطواتها الصغيرة الثابتة.",en:"The race began! Hare dashed far ahead, while Tortoise walked with small steady steps."},
+ {chars:[],ar:"أرنب قال: أنا متأكد إني هكسب، ليه مش هاخد قيلولة؟ ونام تحت الشجرة. وسلمونة عدّت جنبه خطوة ورا خطوة من غير ما توقف.",en:"Hare was so sure he would win that he napped under a tree, while Tortoise passed him, step by step, never stopping."},
+ {chars:[],ar:"أرنب صحي على صوت التشجيع، لقى سلمونة عدّت خط النهاية وكسبت! اتعلم إن الثبات والمثابرة أحسن من الغرور. النهاية.",en:"Hare woke to cheering: Tortoise had crossed the finish line and won! He learned steady effort beats pride. The end."}]},
+{emoji:"🐱",girl:true,imgs:["anim/29-anim3d-k1.webp", "anim/30-anim3d-k2.webp", "anim/31-anim3d-k3.webp", "anim/32-anim3d-k4.webp"],snd:["anim/37-na-k1.mp3", "anim/38-na-k2.mp3", "anim/39-na-k3.mp3", "anim/40-na-k4.mp3"],ar:"ليلى والقطة الجعانة",en:"Laila and the hungry kitten",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
+ {chars:[],ar:"في صباح جميل، ليلى لقت قطة صغيرة جعانة قدام باب البيت، شكلها ضعيف ومحتاج حد يساعدها.",en:"One lovely morning, Laila found a tiny hungry kitten at her doorstep who needed help."},
+ {chars:[],ar:"ليلى جريت جابت للقطة طبق لبن دافي وشوية أكل، وحطتلها بطانية صغيرة تدفيها.",en:"Laila quickly brought warm milk and food, and tucked the kitten into a little blanket."},
+ {chars:[],ar:"كل يوم القطة كانت بتستنى ليلى قدام البيت، وبقوا أحسن صحاب، بيلعبوا وبيضحكوا مع بعض.",en:"Every day the kitten waited for Laila, and they became best friends, playing and laughing together."},
+ {chars:[],ar:"ليلى اتعلمت إن الرحمة بالحيوان حاجة جميلة، والقلب الطيب بيلاقي حب بجد. النهاية.",en:"Laila learned that kindness to animals is beautiful, and a kind heart finds real love. The end."}]}
 ];
 let animSt=null,animTimer=null,animToken=null,animAudio=null;
 function narrVoice(girl){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){return[null,"none"]}
