@@ -373,8 +373,9 @@ function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeou
   let spoken=false;
   if(lang==="ar"&&st.snd&&st.snd[animSt.sc]){
    try{const au=new Audio(st.snd[animSt.sc]);animAudio=au;spoken=true;
-    au.onended=()=>{animTimer=setTimeout(go,600)};au.onerror=()=>{go()};
-    const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{if(animToken===token)go()})}catch(e){spoken=false}}
+    au.onended=()=>{animTimer=setTimeout(go,600)};
+    const fb=()=>{if(animToken===token&&!animTimer)animTimer=setTimeout(go,4500)};
+    au.onerror=fb;const pr=au.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){spoken=false}}
   try{const[v,kind]=narrVoice(!!st.girl);
    if(kind==="ok"){const u=new SpeechSynthesisUtterance(txt);
     if(v)u.voice=v;u.lang=v?v.lang:(lang==="ar"?"ar-EG":"en-US");
