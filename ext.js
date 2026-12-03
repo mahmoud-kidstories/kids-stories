@@ -326,18 +326,18 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#ga
  const _st=window.setTimer;
 // ---------- animated stories (new tab, self-contained)
 const ANIM_STORIES=[
-{emoji:"🐰",imgs:["anim/1-anim-b1.webp","anim/2-anim-b2.webp","anim/3-anim-b3.webp","anim/4-anim-b4.webp"],ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
+{emoji:"🐰",imgs:["anim/9-anim3d-b1.webp","anim/10-anim3d-b2.webp","anim/11-anim3d-b3.webp","anim/12-anim3d-b4.webp"],snd:["anim/17-na-b1.mp3","anim/18-na-b2.mp3","anim/19-na-b3.mp3","anim/20-na-b4.mp3"],ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
  {chars:[["🐰",46,72,"a-hop",54],["⭐",20,18,"a-tw",26],["⭐",70,12,"a-tw",20],["⭐",85,28,"a-tw",22],["🌙",80,72,"a-float",40]],ar:"في ليلة هادية، كان أرنب قاعد في الجنينة بيبص للسما الجميلة.",en:"On a quiet night, Bunny sat in the garden looking at the beautiful sky."},
  {chars:[["🐰",46,72,"a-hop",54],["🌠",60,30,"a-fall",44],["⭐",20,18,"a-tw",26],["🌙",80,72,"a-float",40]],ar:"فجأة شاف نجمة صغيرة بتنزل من السما بسرعة! قال: يا طرّي!",en:"Suddenly he saw a little star falling from the sky!"},
  {chars:[["🐰",42,70,"a-sway",56],["⭐",58,62,"a-float",30],["⭐",20,18,"a-tw",24],["🌙",80,20,"a-float",38]],ar:"أرنب جري بسرعة ومسك النجمة الصغيرة وحطها في إيده الدافية.",en:"Bunny ran fast, caught the little star, and held it in his warm paw."},
  {chars:[["🐰",30,74,"a-hop",50],["⭐",55,30,"a-rise",30],["🌙",78,18,"a-float",40],["❤️",50,55,"a-tw",26]],ar:"النجمة طارت تشكره ورجعت للسما تلمع من تاني، وأرنب نام مبسوط. 🌙 النهاية",en:"The star flew back up to shine again, and Bunny slept happy. The end."}]},
-{emoji:"🦆",girl:true,imgs:["anim/5-anim-d1.webp","anim/6-anim-d2.webp","anim/7-anim-d3.webp","anim/8-anim-d4.webp"],ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
+{emoji:"🦆",girl:true,imgs:["anim/13-anim3d-d1.webp","anim/14-anim3d-d2.webp","anim/15-anim3d-d3.webp","anim/16-anim3d-d4.webp"],snd:["anim/21-na-d1.mp3","anim/22-na-d2.mp3","anim/23-na-d3.mp3","anim/24-na-d4.mp3"],ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
  {chars:[["🦆",40,68,"a-swim",54],["☀️",78,14,"a-rise",44],["☁️",22,16,"a-fly",34]],ar:"الصبح بدري، بطة صحيت مبسوطة ونزلت البحر تلعب.",en:"Early in the morning, Ducky woke up happy and went to the sea."},
  {chars:[["🦆",36,68,"a-swim",54],["🐟",64,78,"a-hop",34],["☀️",78,14,"a-float",40],["☁️",22,16,"a-fly",34]],ar:"سمكة صغيرة طلعت من المية وقالت: صباح الخير يا بطة!",en:"A little fish jumped up and said: good morning, Ducky!"},
  {chars:[["🦆",34,66,"a-swim",52],["🐟",62,76,"a-swim",32],["🫧",50,60,"a-rise",22],["🫧",72,64,"a-rise",18],["☀️",78,14,"a-float",40]],ar:"لعبوا مع بعض وعملوا دوائر وفقعات في المية الدافية.",en:"They played together, making circles and bubbles in the warm water."},
  {chars:[["🦆",30,66,"a-swim",50],["🌅",76,16,"a-float",46],["🏠",72,72,"a-sway",40],["❤️",52,54,"a-tw",26]],ar:"وبعد يوم حلو، بطة رجعت بيتها وهي بتغني. النهاية 🎵",en:"After a lovely day, Ducky went home singing. The end."}]}
 ];
-let animSt=null,animTimer=null,animToken=null;
+let animSt=null,animTimer=null,animToken=null,animAudio=null;
 function narrVoice(girl){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){return[null,"none"]}
  const pref=vs.filter(v=>lang==="ar"?/^ar/i.test(v.lang):/^en/i.test(v.lang));
  if(!pref.length)return[null,"none"];
@@ -347,7 +347,7 @@ function narrVoice(girl){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){r
  const v=girl?(fem||egy||pref[0]):(male||egy||pref[pref.length-1]||pref[0]);
  return[v,"ok"]}
 function animNext(){if(!animSt)return;const st=ANIM_STORIES[animSt.i];if(animSt.sc>=st.scenes.length-1){animSt.playing=false;drawAnim();return}animSt.sc++;drawAnim()}
-function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}
+function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}try{if(animAudio){animAudio.pause();animAudio=null}}catch(e){}
  if(animSt===null){p.append(el("p",{class:"badge"},lang==="ar"?"حواديت بتتحرك وبتتقال بصوت لوحدها 🎬🔊":"Stories that move and read themselves aloud"));
   const g=el("div",{class:"gtiles"});
   ANIM_STORIES.forEach((s,i)=>{const b=el("button",{class:"gt",onclick:()=>{animSt={i,sc:0,playing:true};drawAnim()}});
@@ -371,6 +371,10 @@ function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeou
   const txt=lang==="ar"?sc.ar:sc.en,token={};animToken=token;
   const go=()=>{if(animToken!==token)return;animNext()};
   let spoken=false;
+  if(lang==="ar"&&st.snd&&st.snd[animSt.sc]){
+   try{const au=new Audio(st.snd[animSt.sc]);animAudio=au;spoken=true;
+    au.onended=()=>{animTimer=setTimeout(go,600)};au.onerror=()=>{go()};
+    const pr=au.play();if(pr&&pr.catch)pr.catch(()=>{if(animToken===token)go()})}catch(e){spoken=false}}
   try{const[v,kind]=narrVoice(!!st.girl);
    if(kind==="ok"){const u=new SpeechSynthesisUtterance(txt);
     if(v)u.voice=v;u.lang=v?v.lang:(lang==="ar"?"ar-EG":"en-US");
