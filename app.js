@@ -191,7 +191,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  const n=night(),tn=$("tonight");tn.innerHTML="";
  if(n){const v=ver(n);tn.className="hero";tn.innerHTML=`<img src="${pub(n.cover)}" alt=""><div><div class="badge">${{morning:t.heroM,lunch:t.heroL,day:t.heroD,night:t.heroN}[band()]}</div><b>${v.title}</b><br></div>`;const b=document.createElement("button");b.className="primary";b.textContent="▶ "+t.play;b.onclick=()=>open(n,true);tn.lastChild.append(b)}else tn.className="";
  const fl=ageOrd(stories.filter(s=>favs.includes(s.id)));$("favs").innerHTML=fl.length?`<h3>${t.fav}</h3>`:"";if(fl.length){const g=document.createElement("div");g.className="grid";fl.forEach(s=>g.append(card(s)));$("favs").append(g)}
- $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];localStorage.cat=cat;render()};$("cats").append(b)});
+ $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{if(c[0]!==cat&&window.__pushLvl)window.__pushLvl();cat=c[0];localStorage.cat=cat;render()};$("cats").append(b)});
  $("topics").innerHTML="";TOPICS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===topic)b.className="on";b.onclick=()=>{topic=c[0];localStorage.topic=topic;render()};$("topics").append(b)});
  $("hokosh").innerHTML="";
  if(cat==="hokosh"){const HK=stories.filter(s=>s.series==="hokosh");
@@ -215,11 +215,10 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
   if(stories.length>0&&(cat!=="all"||topic!=="all"||slot!=="all")){const rb=document.createElement("button");rb.className="primary";rb.style.cssText="display:block;margin:12px auto 0";rb.textContent=lang==="ar"?"📚 شوف كل الحواديت":"📚 See all stories";rb.onclick=()=>{cat="all";topic="all";slot="all";localStorage.cat="all";localStorage.topic="all";render()};g.append(rb)}}
 
 }
-let histPushed=false;
-function open(s,play){if(!histPushed){try{history.pushState({d:1},"")}catch(e){}histPushed=true}cur=s;const v=ver(s),t=T[lang];localStorage.last=s.id;
+function open(s,play){if(window.__pushLvl)window.__pushLvl();cur=s;const v=ver(s),t=T[lang];localStorage.last=s.id;
  $("reader").innerHTML=`<button id="rback" class="gback">${t.back}</button><div class="story"><img src="${pub(s.cover)}" alt=""><h2>${v.title}</h2><p class="badge">${s.voice==="mahmoud"?"🎙️ "+t.vMahmoud:"🔊 "+t.vGenLong}</p>${v.body.replace(/</g,"&lt;")}<p><button id="shr">${t.share}</button></p></div>`;
  $("shr").onclick=async()=>{const u=location.href.split("#")[0]+"#play="+s.id,txt=v.title+" "+u;if(navigator.share)try{await navigator.share({title:v.title,url:u});return}catch(e){}try{await navigator.clipboard.writeText(txt)}catch(e){}alert(t.copied)};
- $("rback").onclick=()=>{$("reader").innerHTML="";document.getElementById("grid").scrollIntoView({behavior:"smooth"})};
+ $("rback").onclick=()=>{if(window.__back){window.__back()}else{$("reader").innerHTML=""}};
  $("reader").scrollIntoView({behavior:"smooth"});
  if(v.audio){au.src=pub(v.audio);const sv=posMap[s.id];if(sv)au.addEventListener("loadedmetadata",()=>{if(sv[0]<au.duration-20)au.currentTime=sv[0]},{once:true});$("pname").textContent=v.title;$("player").classList.add("on");if(play!==false)au.play().catch(()=>{});logPlay(s,v)}else{$("pname").textContent=t.noaudio;$("player").classList.add("on");au.removeAttribute("src")}}
 let logged={};function logPlay(s,v){if(!LIVE||logged[s.id]||String(s.id).indexOf("x-")===0)return;logged[s.id]=1;fetch(C.SUPABASE_URL+"/rest/v1/story_plays",{method:"POST",headers:H({"Content-Type":"application/json",Prefer:"return=minimal"}),body:JSON.stringify({story_id:s.id,lang:v.lang})}).catch(()=>{})}
@@ -244,8 +243,6 @@ window.COVER_FIX={
 };
 function applyFixes(){if(window.HOKOSH_STORIES&&window.HOKOSH_STORIES.length)stories=stories.concat(window.HOKOSH_STORIES);stories.forEach(s=>{if(window.COVER_FIX[s.id])s.cover=window.COVER_FIX[s.id]})}
 window.__render=render;
-window.addEventListener("popstate",()=>{histPushed=false;
- if($("reader").innerHTML){$("reader").innerHTML="";try{au.pause()}catch(e){};$("player").classList.remove("on");return}
- if(typeof window.__closeDeep==="function"&&window.__closeDeep())return});
+
 load().then(()=>{applyFixes();render();typeof EXT!=="undefined"&&EXT.init();if(location.hash.startsWith("#play=")){const s=stories.find(x=>x.id===location.hash.slice(6));if(s)open(s,false)}});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
