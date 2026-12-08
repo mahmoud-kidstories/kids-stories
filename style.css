@@ -194,3 +194,17 @@ nav#nav button{display:inline-flex;align-items:center;justify-content:center;gap
 .gt .gn{display:flex;align-items:center;justify-content:center;gap:6px;line-height:1.2}
 .card .t{line-height:1.35}
 .fav{width:38px;height:38px;font-size:19px;display:flex;align-items:center;justify-content:center;padding:0}
+
+/* tidy layout: labelled, single-line filter rows */
+.rowlab{font-size:.72rem;letter-spacing:.02em;color:var(--mut);margin:10px 2px -2px;font-weight:700}
+.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;white-space:nowrap}
+.slotgroup summary::after{content:"⌄";float:inline-end;opacity:.6;font-weight:700;transition:transform .2s}
+.slotgroup[open] summary::after{transform:rotate(180deg)}
+.scr-back{margin-bottom:10px}
+.adots{display:flex;gap:6px;justify-content:center;margin:10px 0 2px}
+.adots i{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.22);transition:all .25s}
+.adots i.on{background:var(--acc);width:22px;border-radius:99px}
+.aimg{animation:kenburns 12s ease-in-out infinite alternate,imgfade .5s ease both}
+@keyframes imgfade{from{opacity:.2}to{opacity:1}}
