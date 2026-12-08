@@ -13,7 +13,7 @@ function show(){if(tab!==3&&(animSt||animToken)){animSt=null;animToken=null;clea
 function pickVoice(){const vs=speechSynthesis.getVoices();const egy=vs.find(v=>/ar[-_]EG/i.test(v.lang));if(egy)return[egy,"egy"];const ar=vs.find(v=>/^ar/i.test(v.lang));return[ar||null,ar?"ar":"none"]}
 let msg="";
 function speak(story){if(!window.speechSynthesis){msg=t().noVoice;drawGen();return}speechSynthesis.cancel();const[v,k]=pickVoice();const u=new SpeechSynthesisUtterance(story.title+". "+story.paragraphs.join(" "));u.lang=lang==="ar"?"ar-EG":"en-US";if(lang==="ar"&&v)u.voice=v;u.onerror=()=>{msg=t().noVoice;drawGen()};u.onend=()=>{msg="";drawGen()};speechSynthesis.speak(u);msg=lang==="ar"?(k==="egy"?t().readArEgy:k==="ar"?t().readAr:t().readNo):"…";drawGen()}
-function drawGen(){const p=E("pGen"),T=t();p.innerHTML="";const w=X.worlds;
+function drawGen(){const p=E("pGen"),T=t();p.innerHTML="";p.append(el("button",{class:"gback scr-back",onclick:()=>{tab=0;show()}},T.back));const w=X.worlds;
  const row=(...c)=>el("div",{class:"xrow"},...c);
  if(kids.length)p.append(row(...kids.map(k=>el("button",{class:"chip",onclick:()=>{gen.name=k.name;gen.age=k.age;gen.gender=k.gender;drawGen()}},"👤 "+k.name))));
  const inp=(ph,key)=>{const i=el("input",{type:"text",placeholder:ph,value:gen[key]});i.oninput=()=>gen[key]=i.value;return i};
@@ -27,12 +27,12 @@ function drawGen(){const p=E("pGen"),T=t();p.innerHTML="";const w=X.worlds;
  p.append(out,el("p",{class:"badge"},T.note))}
 // ---------- games
 function closeGame(){if(myCleanup){try{myCleanup()}catch(e){}myCleanup=null}X.unmount(E("gameHost"));openGame=-1;gameMode=""}
-function drawGames(){const p=E("pGames"),T=t();p.innerHTML="";if(openGame>=0){const g=X.games[openGame];p.append(el("button",{class:"gback",onclick:()=>{closeGame();drawGames()}},T.back),el("h3",{},g.emoji+" "+g[lang]));if(!gameMode){if(openGame>=KDN||!(OLD[openGame]&&OLD[openGame].duo)){gameMode="solo"}else{p.append(el("p",{class:"badge"},T.howPlay),el("div",{class:"xrow"},el("button",{class:"primary",onclick:()=>{gameMode="solo";drawGames()}},T.solo),el("button",{class:"primary",onclick:()=>{gameMode="duo";drawGames()}},T.duo)));return}}p.append(el("div",{id:"gameHost"}));if(openGame<KDN){if(OLD[openGame])myCleanup=OLD[openGame].mount(E("gameHost"),lang,gameMode);else X.mountGame(E("gameHost"),openGame,lang,gameMode)}else myCleanup=MY_GAMES[openGame-KDN].mount(E("gameHost"),lang);return}
+function drawGames(){const p=E("pGames"),T=t();p.innerHTML="";if(openGame<0)p.append(el("button",{class:"gback scr-back",onclick:()=>{tab=0;show()}},T.back));if(openGame>=0){const g=X.games[openGame];p.append(el("button",{class:"gback",onclick:()=>{closeGame();drawGames()}},T.back),el("h3",{},g.emoji+" "+g[lang]));if(!gameMode){if(openGame>=KDN||!(OLD[openGame]&&OLD[openGame].duo)){gameMode="solo"}else{p.append(el("p",{class:"badge"},T.howPlay),el("div",{class:"xrow"},el("button",{class:"primary",onclick:()=>{gameMode="solo";drawGames()}},T.solo),el("button",{class:"primary",onclick:()=>{gameMode="duo";drawGames()}},T.duo)));return}}p.append(el("div",{id:"gameHost"}));if(openGame<KDN){if(OLD[openGame])myCleanup=OLD[openGame].mount(E("gameHost"),lang,gameMode);else X.mountGame(E("gameHost"),openGame,lang,gameMode)}else myCleanup=MY_GAMES[openGame-KDN].mount(E("gameHost"),lang);return}
  const tile=(g,i)=>el("button",{class:"gt",onclick:()=>{openGame=i;drawGames()}},el("span",{class:"gh",onclick:e=>{e.stopPropagation();favG=favG.includes(i)?favG.filter(x=>x!==i):[...favG,i];localStorage.favGames=JSON.stringify(favG);drawGames()}},favG.includes(i)?"❤️":"🤍"),el("span",{class:"ge"},g.emoji),g[lang]);
  const fg=favG.filter(i=>X.games[i]);if(fg.length)p.append(el("h3",{},T.fav),el("div",{class:"gtiles"},fg.map(i=>tile(X.games[i],i))));
  p.append(el("h3",{},T.games),el("div",{class:"gtiles"},X.games.map((g,i)=>tile(g,i))))}
 // ---------- settings
-function drawSet(){const p=E("extraSet"),T=t();p.innerHTML="";
+function drawSet(){const p=E("extraSet"),T=t();p.innerHTML="";p.append(el("button",{class:"gback scr-back",onclick:()=>{tab=0;show()}},T.back));
  const sec=el("section",{class:"settings"});
  sec.append(el("label",{},el("input",{type:"checkbox",...(localStorage.night==="1"?{checked:""}:{}),onchange:e=>{localStorage.night=e.target.checked?"1":"0";show()}})," "+T.night),el("p",{class:"badge"},T.nightHint));
  sec.append(el("label",{},el("input",{type:"checkbox",...(localStorage.snd!=="0"?{checked:""}:{}),onchange:e=>{localStorage.snd=e.target.checked?"1":"0"}})," "+T.snd),el("p",{class:"badge"},T.sndHint));
@@ -326,23 +326,23 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#ga
  const _st=window.setTimer;
 // ---------- animated stories (new tab, self-contained)
 const ANIM_STORIES=[
-{emoji:"🐰",imgs:["anim/9-anim3d-b1.webp","anim/10-anim3d-b2.webp","anim/11-anim3d-b3.webp","anim/12-anim3d-b4.webp"],snd:["anim/17-na-b1.mp3","anim/18-na-b2.mp3","anim/19-na-b3.mp3","anim/20-na-b4.mp3"],ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
+{emoji:"🐰",imgs:["anim/9-anim3d-b1.webp","anim/10-anim3d-b2.webp","anim/11-anim3d-b3.webp","anim/12-anim3d-b4.webp"],snd:["anim/7-na2-b1.mp3","anim/8-na2-b2.mp3","anim/9-na2-b3.mp3","anim/10-na2-b4.mp3"],ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
  {chars:[["🐰",46,72,"a-hop",54],["⭐",20,18,"a-tw",26],["⭐",70,12,"a-tw",20],["⭐",85,28,"a-tw",22],["🌙",80,72,"a-float",40]],ar:"في ليلة هادية، كان أرنب قاعد في الجنينة بيبص للسما الجميلة.",en:"On a quiet night, Bunny sat in the garden looking at the beautiful sky."},
  {chars:[["🐰",46,72,"a-hop",54],["🌠",60,30,"a-fall",44],["⭐",20,18,"a-tw",26],["🌙",80,72,"a-float",40]],ar:"فجأة شاف نجمة صغيرة بتنزل من السما بسرعة! قال: يا طرّي!",en:"Suddenly he saw a little star falling from the sky!"},
  {chars:[["🐰",42,70,"a-sway",56],["⭐",58,62,"a-float",30],["⭐",20,18,"a-tw",24],["🌙",80,20,"a-float",38]],ar:"أرنب جري بسرعة ومسك النجمة الصغيرة وحطها في إيده الدافية.",en:"Bunny ran fast, caught the little star, and held it in his warm paw."},
  {chars:[["🐰",30,74,"a-hop",50],["⭐",55,30,"a-rise",30],["🌙",78,18,"a-float",40],["❤️",50,55,"a-tw",26]],ar:"النجمة طارت تشكره ورجعت للسما تلمع من تاني، وأرنب نام مبسوط. 🌙 النهاية",en:"The star flew back up to shine again, and Bunny slept happy. The end."}]},
-{emoji:"🦆",girl:true,imgs:["anim/13-anim3d-d1.webp","anim/14-anim3d-d2.webp","anim/15-anim3d-d3.webp","anim/16-anim3d-d4.webp"],snd:["anim/21-na-d1.mp3","anim/22-na-d2.mp3","anim/23-na-d3.mp3","anim/24-na-d4.mp3"],ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
+{emoji:"🦆",girl:true,imgs:["anim/13-anim3d-d1.webp","anim/14-anim3d-d2.webp","anim/15-anim3d-d3.webp","anim/16-anim3d-d4.webp"],snd:["anim/11-na2-d1.mp3","anim/12-na2-d2.mp3","anim/13-na2-d3.mp3","anim/14-na2-d4.mp3"],ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
  {chars:[["🦆",40,68,"a-swim",54],["☀️",78,14,"a-rise",44],["☁️",22,16,"a-fly",34]],ar:"الصبح بدري، بطة صحيت مبسوطة ونزلت البحر تلعب.",en:"Early in the morning, Ducky woke up happy and went to the sea."},
  {chars:[["🦆",36,68,"a-swim",54],["🐟",64,78,"a-hop",34],["☀️",78,14,"a-float",40],["☁️",22,16,"a-fly",34]],ar:"سمكة صغيرة طلعت من المية وقالت: صباح الخير يا بطة!",en:"A little fish jumped up and said: good morning, Ducky!"},
  {chars:[["🦆",34,66,"a-swim",52],["🐟",62,76,"a-swim",32],["🫧",50,60,"a-rise",22],["🫧",72,64,"a-rise",18],["☀️",78,14,"a-float",40]],ar:"لعبوا مع بعض وعملوا دوائر وفقعات في المية الدافية.",en:"They played together, making circles and bubbles in the warm water."},
  {chars:[["🦆",30,66,"a-swim",50],["🌅",76,16,"a-float",46],["🏠",72,72,"a-sway",40],["❤️",52,54,"a-tw",26]],ar:"وبعد يوم حلو، بطة رجعت بيتها وهي بتغني. النهاية 🎵",en:"After a lovely day, Ducky went home singing. The end."}]}
 ,
-{emoji:"🐢",imgs:["anim/25-anim3d-t1.webp", "anim/26-anim3d-t2.webp", "anim/27-anim3d-t3.webp", "anim/28-anim3d-t4.webp"],snd:["anim/33-na-t1.mp3", "anim/34-na-t2.mp3", "anim/35-na-t3.mp3", "anim/36-na-t4.mp3"],ar:"سلمونة والأرنب المغرور",en:"Tortoise and the proud Hare",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
+{emoji:"🐢",imgs:["anim/25-anim3d-t1.webp", "anim/26-anim3d-t2.webp", "anim/27-anim3d-t3.webp", "anim/28-anim3d-t4.webp"],snd:["anim/15-na2-t1.mp3", "anim/16-na2-t2.mp3", "anim/17-na2-t3.mp3", "anim/18-na2-t4.mp3"],ar:"سلمونة والأرنب المغرور",en:"Tortoise and the proud Hare",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
  {chars:[],ar:"كان أرنب بيتفاخر قدام كل حيوانات الغابة: أنا أسرع حد هنا! سمعته سلحفاة صغيرة وقالت بثقة: وأنا أقدر أسبقك!",en:"Hare boasted he was the fastest in the forest. A little tortoise said calmly: I can beat you!"},
  {chars:[],ar:"بدأ السباق! أرنب جري بسرعة البرق وسبق بمسافة كبيرة جدا، وسلمونة ماشية بخطواتها الصغيرة الثابتة.",en:"The race began! Hare dashed far ahead, while Tortoise walked with small steady steps."},
  {chars:[],ar:"أرنب قال: أنا متأكد إني هكسب، ليه مش هاخد قيلولة؟ ونام تحت الشجرة. وسلمونة عدّت جنبه خطوة ورا خطوة من غير ما توقف.",en:"Hare was so sure he would win that he napped under a tree, while Tortoise passed him, step by step, never stopping."},
  {chars:[],ar:"أرنب صحي على صوت التشجيع، لقى سلمونة عدّت خط النهاية وكسبت! اتعلم إن الثبات والمثابرة أحسن من الغرور. النهاية.",en:"Hare woke to cheering: Tortoise had crossed the finish line and won! He learned steady effort beats pride. The end."}]},
-{emoji:"🐱",girl:true,imgs:["anim/29-anim3d-k1.webp", "anim/30-anim3d-k2.webp", "anim/31-anim3d-k3.webp", "anim/32-anim3d-k4.webp"],snd:["anim/37-na-k1.mp3", "anim/38-na-k2.mp3", "anim/39-na-k3.mp3", "anim/40-na-k4.mp3"],ar:"ليلى والقطة الجعانة",en:"Laila and the hungry kitten",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
+{emoji:"🐱",girl:true,imgs:["anim/29-anim3d-k1.webp", "anim/30-anim3d-k2.webp", "anim/31-anim3d-k3.webp", "anim/32-anim3d-k4.webp"],snd:["anim/19-na2-k1.mp3", "anim/20-na2-k2.mp3", "anim/21-na2-k3.mp3", "anim/22-na2-k4.mp3"],ar:"ليلى والقطة الجعانة",en:"Laila and the hungry kitten",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
  {chars:[],ar:"في صباح جميل، ليلى لقت قطة صغيرة جعانة قدام باب البيت، شكلها ضعيف ومحتاج حد يساعدها.",en:"One lovely morning, Laila found a tiny hungry kitten at her doorstep who needed help."},
  {chars:[],ar:"ليلى جريت جابت للقطة طبق لبن دافي وشوية أكل، وحطتلها بطانية صغيرة تدفيها.",en:"Laila quickly brought warm milk and food, and tucked the kitten into a little blanket."},
  {chars:[],ar:"كل يوم القطة كانت بتستنى ليلى قدام البيت، وبقوا أحسن صحاب، بيلعبوا وبيضحكوا مع بعض.",en:"Every day the kitten waited for Laila, and they became best friends, playing and laughing together."},
@@ -359,7 +359,8 @@ function narrVoice(girl){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){r
  return[v,"ok"]}
 function animNext(){if(!animSt)return;const st=ANIM_STORIES[animSt.i];if(animSt.sc>=st.scenes.length-1){animSt.playing=false;drawAnim();return}animSt.sc++;drawAnim()}
 function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}try{if(animAudio){animAudio.pause();animAudio=null}}catch(e){}
- if(animSt===null){p.append(el("p",{class:"badge"},lang==="ar"?"حواديت بتتحرك وبتتقال بصوت لوحدها 🎬🔊":"Stories that move and read themselves aloud"));
+ if(animSt===null){p.append(el("button",{class:"gback scr-back",onclick:()=>{tab=0;show()}},t().back));
+  p.append(el("p",{class:"badge"},lang==="ar"?"حواديت بتتحرك وبتتقال بصوت لوحدها 🎬🔊":"Stories that move and read themselves aloud"));
   const g=el("div",{class:"gtiles"});
   ANIM_STORIES.forEach((s,i)=>{const b=el("button",{class:"gt",onclick:()=>{animSt={i,sc:0,playing:true};drawAnim()}});
    if(s.imgs)b.append(el("img",{class:"gt-img",src:s.imgs[0],loading:"lazy"}));else b.append(el("span",{class:"ge"},s.emoji));
@@ -372,6 +373,7 @@ function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeou
   const nxt=st.imgs[animSt.sc+1];if(nxt){const pi=new Image();pi.src=nxt}}
  else{stage.style.background=st.bg;sc.chars.forEach(c=>{const[e,x,y,a,fs]=c;stage.append(el("span",{class:"achar "+a,style:"left:"+x+"%;top:"+y+"%;font-size:"+fs+"px"},e))})}
  p.append(stage);
+ p.append(el("div",{class:"adots"},...st.scenes.map((_,i)=>el("i",{class:i===animSt.sc?"on":""}))));
  p.append(el("p",{class:"atext"},lang==="ar"?sc.ar:sc.en));
  const row=el("div",{class:"xrow",style:"justify-content:center;margin-top:10px"});
  row.append(el("button",{class:"chip",onclick:()=>{animSt.playing=!animSt.playing;Snd.tick();drawAnim()}},animSt.playing?"⏸":"▶"));
@@ -398,4 +400,5 @@ function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeou
   if(!spoken)animTimer=setTimeout(go,4500)}
 }
 
+window.__closeDeep=function(){if(openGame>=0){closeGame();drawGames();return true}if(animSt){animSt=null;drawAnim();return true}return false};
 return{init,show}})();
