@@ -161,7 +161,7 @@ function savePos(){if(!cur||!au.duration)return;const p=Math.floor(au.currentTim
 au.addEventListener("timeupdate",()=>{const n=Date.now();if(n-posTick>5000){posTick=n;savePos()}});
 au.addEventListener("pause",savePos);
 const H=(extra={})=>({apikey:C.SUPABASE_ANON_KEY,...extra});
-const pub=p=>!p?"":(/^(?:https?:|media\/)/i.test(p)?p:(LIVE?`${C.SUPABASE_URL}/storage/v1/object/public/${p}`:p));
+const pub=p=>!p?"":(/^(?:https?:|media\/|anim\/)/i.test(p)?p:(LIVE?`${C.SUPABASE_URL}/storage/v1/object/public/${p}`:p));
 async function load(){
  if(!LIVE){stories=await (await fetch("demo/stories.json")).json();stories=stories.concat(window.EXTRA_STORIES||[]);return}
  let r=await fetch(C.SUPABASE_URL+"/rest/v1/stories?select=id,series,slot,emoji,cover_path,published,voice,topic,age,story_versions(lang,title,body,audio_path)&published=eq.true&order=sort_order",{headers:H()});
