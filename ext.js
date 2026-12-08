@@ -374,11 +374,11 @@ function narrVoice(girl){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){r
  const v=girl?(fem||egy||pref[0]):(male||egy||pref[pref.length-1]||pref[0]);
  return[v,"ok"]}
 function animNext(){if(!animSt)return;const st=ANIM_STORIES[animSt.i];if(animSt.sc>=st.scenes.length-1){animSt.playing=false;drawAnim();return}animSt.sc++;drawAnim()}
-function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}try{if(animAudio){animAudio.pause();animAudio=null}}catch(e){}
+function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}try{if(animAudio)animAudio.pause()}catch(e){}
  if(animSt===null){p.append(el("button",{class:"gback scr-back",onclick:()=>{__back()}},t().back));
   p.append(el("p",{class:"badge"},lang==="ar"?"حواديت بتتحرك وبتتقال بصوت لوحدها 🎬🔊":"Stories that move and read themselves aloud"));
   const g=el("div",{class:"gtiles"});
-  ANIM_STORIES.forEach((s,i)=>{const b=el("button",{class:"gt",onclick:()=>{__pushLvl();animSt={i,sc:0,playing:true};drawAnim()}});
+  ANIM_STORIES.forEach((s,i)=>{const b=el("button",{class:"gt",onclick:()=>{__pushLvl();animSt={i,sc:0,playing:true};try{if(!animAudio)animAudio=new Audio();if(s.snd&&s.snd[0]){animAudio.src=s.snd[0];const pr=animAudio.play();if(pr&&pr.catch)pr.catch(()=>{})}}catch(e){}drawAnim()}});
    if(s.imgs)b.append(el("img",{class:"gt-img",src:s.imgs[0],loading:"lazy"}));else b.append(el("span",{class:"ge"},s.emoji));
    b.append(el("span",{class:"gn"},s.emoji+" "+(lang==="ar"?s.ar:s.en)));g.append(b)});
   p.append(g);return}
@@ -401,7 +401,7 @@ function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeou
   const go=()=>{if(animToken!==token)return;animNext()};
   let spoken=false;
   if(lang==="ar"&&st.snd&&st.snd[animSt.sc]){
-   try{const au=new Audio(st.snd[animSt.sc]);animAudio=au;spoken=true;
+   try{if(!animAudio)animAudio=new Audio();const au=animAudio;const _want=st.snd[animSt.sc];if(!au.src||au.src.split("/").pop()!==_want.split("/").pop()){au.src=_want}au.currentTime=0;spoken=true;
     au.onended=()=>{animTimer=setTimeout(go,1500)};
     const fb=()=>{if(animToken===token&&!animTimer)animTimer=setTimeout(go,6000)};
     au.onerror=fb;const pr=au.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){spoken=false}}
@@ -416,5 +416,6 @@ function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeou
   if(!spoken&&!animTimer)animTimer=setTimeout(go,6000)}
 }
 
+document.addEventListener("click",()=>{try{if(animSt&&animSt.playing&&animAudio&&animAudio.paused&&animAudio.src){const pr=animAudio.play();if(pr&&pr.catch)pr.catch(()=>{})}}catch(e){}},true);
 window.__closeDeep=function(){if(openGame>=0){closeGame();drawGames();return true}if(animSt){animSt=null;drawAnim();return true}return false};
 return{init,show}})();
