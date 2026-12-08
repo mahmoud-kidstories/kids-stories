@@ -342,27 +342,27 @@ document.addEventListener("click",e=>{if(e.target.closest&&e.target.closest("#ga
  const _st=window.setTimer;
 // ---------- animated stories (new tab, self-contained)
 const ANIM_STORIES=[
-{emoji:"🐰",imgs:["anim/9-anim3d-b1.webp","anim/10-anim3d-b2.webp","anim/11-anim3d-b3.webp","anim/12-anim3d-b4.webp"],snd:["anim/7-na2-b1.mp3","anim/8-na2-b2.mp3","anim/9-na2-b3.mp3","anim/10-na2-b4.mp3"],ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
+{emoji:"🐰",imgs:["anim/9-anim3d-b1.webp","anim/10-anim3d-b2.webp","anim/11-anim3d-b3.webp","anim/12-anim3d-b4.webp"],snd:["anim/1-na3-b1.mp3","anim/2-na3-b2.mp3","anim/3-na3-b3.mp3","anim/4-na3-b4.mp3"],ar:"أرنب والنجمة الضايعة",en:"Bunny and the lost star",bg:"linear-gradient(180deg,#0b1035 0%,#1c2456 70%,#2c3266 100%)",scenes:[
  {chars:[["🐰",46,72,"a-hop",54],["⭐",20,18,"a-tw",26],["⭐",70,12,"a-tw",20],["⭐",85,28,"a-tw",22],["🌙",80,72,"a-float",40]],ar:"في ليلة هادية، كان أرنب قاعد في الجنينة بيبص للسما الجميلة.",en:"On a quiet night, Bunny sat in the garden looking at the beautiful sky."},
  {chars:[["🐰",46,72,"a-hop",54],["🌠",60,30,"a-fall",44],["⭐",20,18,"a-tw",26],["🌙",80,72,"a-float",40]],ar:"فجأة شاف نجمة صغيرة بتنزل من السما بسرعة! قال: يا طرّي!",en:"Suddenly he saw a little star falling from the sky!"},
  {chars:[["🐰",42,70,"a-sway",56],["⭐",58,62,"a-float",30],["⭐",20,18,"a-tw",24],["🌙",80,20,"a-float",38]],ar:"أرنب جري بسرعة ومسك النجمة الصغيرة وحطها في إيده الدافية.",en:"Bunny ran fast, caught the little star, and held it in his warm paw."},
  {chars:[["🐰",30,74,"a-hop",50],["⭐",55,30,"a-rise",30],["🌙",78,18,"a-float",40],["❤️",50,55,"a-tw",26]],ar:"النجمة طارت تشكره ورجعت للسما تلمع من تاني، وأرنب نام مبسوط. 🌙 النهاية",en:"The star flew back up to shine again, and Bunny slept happy. The end."}]},
-{emoji:"🦆",girl:true,imgs:["anim/13-anim3d-d1.webp","anim/14-anim3d-d2.webp","anim/15-anim3d-d3.webp","anim/16-anim3d-d4.webp"],snd:["anim/11-na2-d1.mp3","anim/12-na2-d2.mp3","anim/13-na2-d3.mp3","anim/14-na2-d4.mp3"],ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
+{emoji:"🦆",girl:true,imgs:["anim/13-anim3d-d1.webp","anim/14-anim3d-d2.webp","anim/15-anim3d-d3.webp","anim/16-anim3d-d4.webp"],snd:["anim/5-na3-d1.mp3","anim/6-na3-d2.mp3","anim/7-na3-d3.mp3","anim/8-na3-d4.mp3"],ar:"بطة ويوم في البحر",en:"Ducky's day at the sea",bg:"linear-gradient(180deg,#7ec8ff 0%,#a5e0ff 55%,#2f9e8f 55.5%,#257d71 100%)",scenes:[
  {chars:[["🦆",40,68,"a-swim",54],["☀️",78,14,"a-rise",44],["☁️",22,16,"a-fly",34]],ar:"الصبح بدري، بطة صحيت مبسوطة ونزلت البحر تلعب.",en:"Early in the morning, Ducky woke up happy and went to the sea."},
  {chars:[["🦆",36,68,"a-swim",54],["🐟",64,78,"a-hop",34],["☀️",78,14,"a-float",40],["☁️",22,16,"a-fly",34]],ar:"سمكة صغيرة طلعت من المية وقالت: صباح الخير يا بطة!",en:"A little fish jumped up and said: good morning, Ducky!"},
  {chars:[["🦆",34,66,"a-swim",52],["🐟",62,76,"a-swim",32],["🫧",50,60,"a-rise",22],["🫧",72,64,"a-rise",18],["☀️",78,14,"a-float",40]],ar:"لعبوا مع بعض وعملوا دوائر وفقعات في المية الدافية.",en:"They played together, making circles and bubbles in the warm water."},
  {chars:[["🦆",30,66,"a-swim",50],["🌅",76,16,"a-float",46],["🏠",72,72,"a-sway",40],["❤️",52,54,"a-tw",26]],ar:"وبعد يوم حلو، بطة رجعت بيتها وهي بتغني. النهاية 🎵",en:"After a lovely day, Ducky went home singing. The end."}]}
 ,
-{emoji:"🐢",imgs:["anim/25-anim3d-t1.webp", "anim/26-anim3d-t2.webp", "anim/27-anim3d-t3.webp", "anim/28-anim3d-t4.webp"],snd:["anim/15-na2-t1.mp3", "anim/16-na2-t2.mp3", "anim/17-na2-t3.mp3", "anim/18-na2-t4.mp3"],ar:"سلمونة والأرنب المغرور",en:"Tortoise and the proud Hare",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
+{emoji:"🐢",imgs:["anim/25-anim3d-t1.webp", "anim/26-anim3d-t2.webp", "anim/27-anim3d-t3.webp", "anim/28-anim3d-t4.webp"],snd:["anim/9-na3-t1.mp3", "anim/10-na3-t2.mp3", "anim/11-na3-t3.mp3", "anim/12-na3-t4.mp3"],ar:"سلمونة والأرنب المغرور",en:"Tortoise and the proud Hare",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
  {chars:[],ar:"كان أرنب بيتفاخر قدام كل حيوانات الغابة: أنا أسرع حد هنا! سمعته سلحفاة صغيرة وقالت بثقة: وأنا أقدر أسبقك!",en:"Hare boasted he was the fastest in the forest. A little tortoise said calmly: I can beat you!"},
  {chars:[],ar:"بدأ السباق! أرنب جري بسرعة البرق وسبق بمسافة كبيرة جدا، وسلمونة ماشية بخطواتها الصغيرة الثابتة.",en:"The race began! Hare dashed far ahead, while Tortoise walked with small steady steps."},
  {chars:[],ar:"أرنب قال: أنا متأكد إني هكسب، ليه مش هاخد قيلولة؟ ونام تحت الشجرة. وسلمونة عدّت جنبه خطوة ورا خطوة من غير ما توقف.",en:"Hare was so sure he would win that he napped under a tree, while Tortoise passed him, step by step, never stopping."},
  {chars:[],ar:"أرنب صحي على صوت التشجيع، لقى سلمونة عدّت خط النهاية وكسبت! اتعلم إن الثبات والمثابرة أحسن من الغرور. النهاية.",en:"Hare woke to cheering: Tortoise had crossed the finish line and won! He learned steady effort beats pride. The end."}]},
-{emoji:"🐱",girl:true,imgs:["anim/29-anim3d-k1.webp", "anim/30-anim3d-k2.webp", "anim/31-anim3d-k3.webp", "anim/32-anim3d-k4.webp"],snd:["anim/19-na2-k1.mp3", "anim/20-na2-k2.mp3", "anim/21-na2-k3.mp3", "anim/22-na2-k4.mp3"],ar:"ليلى والقطة الجعانة",en:"Laila and the hungry kitten",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
- {chars:[],ar:"في صباح جميل، ليلى لقت قطة صغيرة جعانة قدام باب البيت، شكلها ضعيف ومحتاج حد يساعدها.",en:"One lovely morning, Laila found a tiny hungry kitten at her doorstep who needed help."},
- {chars:[],ar:"ليلى جريت جابت للقطة طبق لبن دافي وشوية أكل، وحطتلها بطانية صغيرة تدفيها.",en:"Laila quickly brought warm milk and food, and tucked the kitten into a little blanket."},
- {chars:[],ar:"كل يوم القطة كانت بتستنى ليلى قدام البيت، وبقوا أحسن صحاب، بيلعبوا وبيضحكوا مع بعض.",en:"Every day the kitten waited for Laila, and they became best friends, playing and laughing together."},
- {chars:[],ar:"ليلى اتعلمت إن الرحمة بالحيوان حاجة جميلة، والقلب الطيب بيلاقي حب بجد. النهاية.",en:"Laila learned that kindness to animals is beautiful, and a kind heart finds real love. The end."}]}
+{emoji:"🐱",girl:true,imgs:["anim/29-anim3d-k1.webp", "anim/30-anim3d-k2.webp", "anim/31-anim3d-k3.webp", "anim/32-anim3d-k4.webp"],snd:["anim/13-na3-k1.mp3", "anim/14-na3-k2.mp3", "anim/15-na3-k3.mp3", "anim/16-na3-k4.mp3"],ar:"ريتال والقطة الجعانة",en:"Rital and the hungry kitten",bg:"linear-gradient(180deg,#1a2a4a 0%,#2c4a6e 100%)",scenes:[
+ {chars:[],ar:"في صباح جميل، ريتال لقت قطة صغيرة جعانة قدام باب البيت، شكلها ضعيف ومحتاج حد يساعدها.",en:"One lovely morning, Rital found a tiny hungry kitten at her doorstep who needed help."},
+ {chars:[],ar:"ريتال جريت جابت للقطة طبق لبن دافي وشوية أكل، وحطتلها بطانية صغيرة تدفيها.",en:"Rital quickly brought warm milk and food, and tucked the kitten into a little blanket."},
+ {chars:[],ar:"كل يوم القطة كانت بتستنى ريتال قدام البيت، وبقوا أحسن صحاب، بيلعبوا وبيضحكوا مع بعض.",en:"Every day the kitten waited for Laila, and they became best friends, playing and laughing together."},
+ {chars:[],ar:"ريتال اتعلمت إن الرحمة بالحيوان حاجة جميلة، والقلب الطيب بيلاقي حب بجد. النهاية.",en:"Rital learned that kindness to animals is beautiful, and a kind heart finds real love. The end."}]}
 ];
 let animSt=null,animTimer=null,animToken=null,animAudio=null;
 function narrVoice(girl){let vs=[];try{vs=speechSynthesis.getVoices()}catch(e){return[null,"none"]}
@@ -402,18 +402,18 @@ function drawAnim(){const p=E("pAnim");p.innerHTML="";animToken=null;clearTimeou
   let spoken=false;
   if(lang==="ar"&&st.snd&&st.snd[animSt.sc]){
    try{const au=new Audio(st.snd[animSt.sc]);animAudio=au;spoken=true;
-    au.onended=()=>{animTimer=setTimeout(go,600)};
-    const fb=()=>{if(animToken===token&&!animTimer)animTimer=setTimeout(go,4500)};
+    au.onended=()=>{animTimer=setTimeout(go,1500)};
+    const fb=()=>{if(animToken===token&&!animTimer)animTimer=setTimeout(go,6000)};
     au.onerror=fb;const pr=au.play();if(pr&&pr.catch)pr.catch(fb)}catch(e){spoken=false}}
-  try{const[v,kind]=narrVoice(!!st.girl);
+  if(!spoken){try{const[v,kind]=narrVoice(!!st.girl);
    if(kind==="ok"){const u=new SpeechSynthesisUtterance(txt);
     if(v)u.voice=v;u.lang=v?v.lang:(lang==="ar"?"ar-EG":"en-US");
-    u.rate=0.95;u.pitch=st.girl?1.2:0.95;
-    u.onend=()=>{animTimer=setTimeout(go,700)};u.onerror=go;
+    u.rate=0.9;u.pitch=st.girl?1.2:0.95;
+    u.onend=()=>{animTimer=setTimeout(go,1200)};u.onerror=go;
     speechSynthesis.speak(u);spoken=true;
-    animTimer=setTimeout(go,Math.min(16000,Math.max(5000,txt.length*110))+2000)}
-  }catch(e){}
-  if(!spoken)animTimer=setTimeout(go,4500)}
+    animTimer=setTimeout(go,Math.min(20000,Math.max(6000,txt.length*130))+2000)}
+  }catch(e){}}
+  if(!spoken&&!animTimer)animTimer=setTimeout(go,6000)}
 }
 
 window.__closeDeep=function(){if(openGame>=0){closeGame();drawGames();return true}if(animSt){animSt=null;drawAnim();return true}return false};
