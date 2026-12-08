@@ -40,7 +40,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  const n=night(),tn=$("tonight");tn.innerHTML="";
  if(n){const v=ver(n);tn.className="hero";tn.innerHTML=`<img src="${pub(n.cover)}" alt=""><div><div class="badge">${{morning:t.heroM,lunch:t.heroL,day:t.heroD,night:t.heroN}[band()]}</div><b>${v.title}</b><br></div>`;const b=document.createElement("button");b.className="primary";b.textContent="▶ "+t.play;b.onclick=()=>open(n,true);tn.lastChild.append(b)}else tn.className="";
  const fl=ageOrd(stories.filter(s=>favs.includes(s.id)));$("favs").innerHTML=fl.length?`<h3>${t.fav}</h3>`:"";if(fl.length){const g=document.createElement("div");g.className="grid";fl.forEach(s=>g.append(card(s)));$("favs").append(g)}
- $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];if(window.__syncLvl)window.__syncLvl();render()};$("cats").append(b)});
+ $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];render();if(window.__syncLvl)window.__syncLvl()};$("cats").append(b)});
  $("topics").innerHTML="";TOPICS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===topic)b.className="on";b.onclick=()=>{topic=c[0];render()};$("topics").append(b)});
  $("hokosh").innerHTML="";
  if(cat==="hokosh"){const HK=stories.filter(s=>s.series==="hokosh");
