@@ -242,7 +242,7 @@ window.COVER_FIX={
  "49ec788c-b737-44ac-8f00-6b2de4b053ec": "anim/11-zcov-d2.webp",
  "c95a0884-0f68-4906-b6f6-92358d3cbf26": "anim/12-zcov-d3.webp"
 };
-function applyFixes(){stories.forEach(s=>{if(window.COVER_FIX[s.id])s.cover=window.COVER_FIX[s.id]})}
+function applyFixes(){if(window.HOKOSH_STORIES&&window.HOKOSH_STORIES.length)stories=stories.concat(window.HOKOSH_STORIES);stories.forEach(s=>{if(window.COVER_FIX[s.id])s.cover=window.COVER_FIX[s.id]})}
 window.__render=render;
 window.addEventListener("popstate",()=>{histPushed=false;
  if($("reader").innerHTML){$("reader").innerHTML="";try{au.pause()}catch(e){};$("player").classList.remove("on");return}
