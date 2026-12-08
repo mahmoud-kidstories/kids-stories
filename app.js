@@ -87,14 +87,14 @@ window.EXTRA_STORIES=[
   "versions": [
    {
     "lang": "ar",
-    "title": "مريم والبالونة الحمرا",
-    "body": "مريم كانت بتلعب بالبالونة الحمرا، والهوا خدها وعلّقها في فرع شجرة عالي.\nمريم خافت تطلب مساعدة، وقعدت لوحدها زعلانة.\nبعد شوية قالت لعمها: ممكن تساعدني؟\nعمها طلّعها لها، ومريم اتعلمت إن طلب المساعدة شجاعة، مش عيب.",
-    "audio": "anim/26-audio-x-gl1.mp3"
+    "title": "ريتال والبالونة الحمرا",
+    "body": "ريتال كانت بتلعب بالبالونة الحمرا في الجنينة، والهوا شالها وعلّقها في فرع عالي.\nريتال خافت تقول لحد، وقعدت تحت الشجرة زعلانة لوحدها.\nبعد شوية راحت لعمها وقالت: يا عمي، ممكن تساعدني؟ البالونة وقعت فوق.\nعمها طلّعها لها، وريتال ضحكت وقالت له شكرًا.\nواتعلمت ريتال إن طلب المساعدة مش عيب، بالعكس ده شجاعة.",
+    "audio": "anim/1-v2-x-gl1.mp3"
    },
    {
     "lang": "en",
-    "title": "Mariam and the red balloon",
-    "body": "Mariam was playing with her red balloon when the wind lifted it into a high branch.\nShe was shy to ask for help and sat sad and alone.\nThen she told her uncle: can you help me?\nHe got it down, and Mariam learned that asking for help is brave, not shameful.",
+    "title": "Rital and the red balloon",
+    "body": "Rital was playing with her red balloon in the garden when the wind lifted it into a high branch.\nShe was shy to tell anyone and sat alone under the tree, sad.\nThen she went to her uncle: can you help me? My balloon is stuck up there.\nHe reached it down and Rital laughed and thanked him.\nRital learned that asking for help is not shameful. It is brave.",
     "audio": null
    }
   ]
@@ -112,14 +112,14 @@ window.EXTRA_STORIES=[
   "versions": [
    {
     "lang": "ar",
-    "title": "سلمى والزرعة الصغيرة",
-    "body": "سلمى زرعت حبة صغيرة في كوباية طين، وسقيتها كل يوم الصبح.\nيوم ويومين وثلاثة… مفيش حاجة ظهرت، وسلمى زهقت.\nماما قالت لها: الزرعة محتاجة وقت، كمّلي سقيها.\nوفي يوم لقت ورقة خضرا صغيرة، وسلمى اتعلمت إن الصبر بيفرّح.",
-    "audio": "anim/27-audio-x-gl2.mp3"
+    "title": "مليكة والزرعة الصغيرة",
+    "body": "مليكة زرعت حبة صغيرة في كوباية طين، وكانت بتسقيها كل صباح.\nيوم، ويومين، وتلاتة… ولا ورقة ظهرت، ومليكة زهقت وقالت: دي مش هتكبر أبدًا.\nماما قالت لها: الزرعة محتاجة صبر، كمّلي سقيها ولو مش شايفة حاجة.\nومليكة كمّلت كل يوم من غير ما تزهق.\nوفي صباح يوم، لقت ورقة خضرا صغيرة طالعة من الطين، وفرحت أوي واتعلمت إن الصبر بيفرّح في الآخر.",
+    "audio": "anim/2-v2-x-gl2.mp3"
    },
    {
     "lang": "en",
-    "title": "Salma and the little sprout",
-    "body": "Salma planted a little seed in a clay cup and watered it every morning.\nOne day, two, three… nothing showed, and Salma grew tired of waiting.\nMum said: the plant needs time, keep watering.\nOne morning she found a tiny green leaf, and learned that patience brings joy.",
+    "title": "Malika and the little sprout",
+    "body": "Malika planted a little seed in a clay cup and watered it every morning.\nOne day, two, three… no leaf appeared, and Malika gave up: it will never grow.\nMum said: the seed needs patience. Keep watering even when you see nothing.\nSo Malika kept going every day.\nOne morning she found a tiny green leaf pushing out of the soil, and she learned that patience brings joy in the end.",
     "audio": null
    }
   ]
@@ -132,24 +132,24 @@ window.EXTRA_STORIES=[
   "age": "3-6",
   "slot": "night",
   "emoji": "🐈",
-  "cover": "anim/6-cover-gl3.webp",
+  "cover": "anim/13-gcov-kitten.webp",
   "published": true,
   "versions": [
    {
     "lang": "ar",
-    "title": "نور والقطة اللي ضاعت",
-    "body": "بالليل، نور سمعت صوت صغير تحت البلكونة، ونزلت لقت قطة صغيرة خايفة.\nنور جابتلها لبن، وقعدت جمبها لحد ما هديت.\nالصبح لقوا صاحب القطة بيدور عليها، ونور رجّعتها له.\nاتعلمت نور إن المسؤولية إنك تراعي اللي بين إيديك، وتوصّله لأصحابه.",
-    "audio": "anim/28-audio-x-gl3.mp3"
+    "title": "ريتال والقطة اللي ضاعت",
+    "body": "بالليل، ريتال سمعت صوت صغير تحت البلكونة، فنزلت لقت قطة صغيرة خايفة ومرعوبة.\nريتال جابتلها طبق لبن، وقعدت جمبها لحد ما هديت ونامت.\nالصبح شافوا راجل بيدور على قطته في الشارع، وريتال رجّعتهاله على طول.\nالراجل شكرها من قلبه، وريتال اتعلمت إن اللي تراعيه وترجّعه لأصحابه، ده اسمه مسؤولية.",
+    "audio": "anim/3-v2-x-gl3.mp3"
    },
    {
     "lang": "en",
-    "title": "Noor and the lost kitten",
-    "body": "At night Noor heard a small sound under the balcony and found a frightened little cat.\nShe brought milk and sat beside it until it calmed down.\nIn the morning its owner was searching for it, and Noor gave it back.\nNoor learned that responsibility means caring for what is with you and returning it to its people.",
+    "title": "Rital and the lost kitten",
+    "body": "At night Rital heard a small sound under the balcony and found a frightened little cat.\nShe brought it a bowl of milk and sat beside it until it calmed down and slept.\nIn the morning a man was searching the street for his cat, and Rital gave her straight back.\nHe thanked her warmly, and Rital learned that caring for a creature and returning it to its people is what responsibility means.",
     "audio": null
    }
   ]
  }
-];
+];;;
 
 const C=window.CFG||{},LIVE=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY);
 const T={ar:{vGen:"صوت مولَّد",vMahmoud:"بصوت محمود",vGenLong:"صوت راوي مولَّد بالذكاء الاصطناعي (مش صوت محمود)",ttl:"🏡 بيت الحكّاء",heroM:"🌅 حدوتة الصبح",heroL:"🍽️ حدوتة الغدا",heroD:"☀️ حدوتة النهار",heroN:"🌙 حدوتة الليلة",all:"الكل",fav:"⭐ المفضلة",settings:"الإعدادات",auto:"شغّل الحدوتة اللي بعدها تلقائياً",timer:"مؤقت النوم:",min:"د",off:"إيقاف",left:"باقي",share:"مشاركة",copied:"اتنسخ اللينك",voice:"🔊 الأصوات دي مولّدة بالذكاء الاصطناعي ما عدا اللي بصوت محمود",noaudio:"الصوت لسه ما اتضافش",play:"شغّل",read:"اقرأ",morning:"الصباح",lunch:"الغدا",day:"النهار",night:"النوم",cont:"⏯️ كمّل من حيث ما وقفت",back:"↩ رجوع للحواديت"},
@@ -193,7 +193,15 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
  const fl=ageOrd(stories.filter(s=>favs.includes(s.id)));$("favs").innerHTML=fl.length?`<h3>${t.fav}</h3>`:"";if(fl.length){const g=document.createElement("div");g.className="grid";fl.forEach(s=>g.append(card(s)));$("favs").append(g)}
  $("cats").innerHTML="";CATS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===cat)b.className="on";b.onclick=()=>{cat=c[0];localStorage.cat=cat;render()};$("cats").append(b)});
  $("topics").innerHTML="";TOPICS.forEach(c=>{const b=document.createElement("button");b.textContent=c[1]+" "+c[2][lang];if(c[0]===topic)b.className="on";b.onclick=()=>{topic=c[0];localStorage.topic=topic;render()};$("topics").append(b)});
- const hk=stories.some(s=>s.series==="hokosh"&&topicOk(s)&&(slot==="all"||s.slot===slot));$("hokosh").innerHTML=cat==="hokosh"&&!hk?"<p class='badge'>"+(lang==="ar"?"🧔 لسه مفيش حكاوي هنا. أول ما عم حوكش يبعت صوته مع اسم الحكاية وهل هي للصغار ولا للكبار، بتظهر هنا.":"🧔 No tales here yet. They appear here once Uncle Hokosh sends his recording with the title and whether it is for kids or adults.")+"</p>":"";
+ $("hokosh").innerHTML="";
+ if(cat==="hokosh"){const HK=stories.filter(s=>s.series==="hokosh");
+  [["kids","🧒 "+(lang==="ar"?"للصغار":"For kids")],["adults","🧑 "+(lang==="ar"?"للكبار":"For grown-ups")]].forEach(([aud,label])=>{
+   const list=HK.filter(s=>(s.audience||"kids")===aud);
+   const sec=document.createElement("section");sec.className="hksec";
+   const h=document.createElement("h3");h.textContent=label+(list.length?" ("+list.length+")":"");sec.append(h);
+   if(list.length){const gr=document.createElement("div");gr.className="grid";list.forEach(s=>gr.append(card(s)));sec.append(gr)}
+   else{const p=document.createElement("p");p.className="badge";p.textContent=lang==="ar"?"لسه مفيش حكاية هنا. أول ما عم حوكش يبعت التسجيل مع اسم الحكاية، بتظهر هنا على طول.":"No tales here yet. They appear here as soon as Uncle Hokosh sends a recording with its title.";sec.append(p)}
+   $("hokosh").append(sec)})}
  const kr=$("kidsRow");kr.innerHTML="";const KD=JSON.parse(localStorage.kids||"[]"),ka=localStorage.kidActive||"";kr.style.display=KD.length?"":"none";
  KD.forEach(k=>{const b=document.createElement("button");b.textContent=(k.gender==="girl"?"👧 ":"👦 ")+k.name;if(k.name===ka)b.className="on";b.onclick=()=>{localStorage.kidActive=k.name===ka?"":k.name;render()};kr.append(b)});
  const g=$("grid");g.innerHTML="";const fs=ageOrd(stories.filter(s=>catOk(s)&&topicOk(s)));
@@ -203,7 +211,7 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
    const m=document.createElement("summary");m.innerHTML=e+" "+t[k]+" <span class='cnt'>"+list.length+"</span>";d.append(m);
    const gr=document.createElement("div");gr.className="grid";list.forEach(s=>gr.append(card(s)));d.append(gr);g.append(d)})}
  $("timers").innerHTML="";[3,5,10,15,20,0].forEach(m=>{const b=document.createElement("button");b.textContent=m?m+" "+t.min:t.off;b.onclick=()=>setTimer(m);$("timers").append(b)});
- if(!g.children.length){const em=document.createElement("p");em.className="badge";em.style.cssText="text-align:center;padding:26px 12px;font-size:17px;line-height:1.9";em.textContent=stories.length===0?(lang==="ar"?"⏳ لسه بنحمّل الحواديت... لو طوّلت، اقفل الصفحة وافتحها تاني":"⏳ Still loading stories... if it takes long, close and reopen the page"):(lang==="ar"?"👀 مفيش حواديت بالاختيارات دي. جرّب اختيار تاني":"👀 No stories match these picks. Try another one");g.append(em);
+ if(!g.children.length&&cat!=="hokosh"){const em=document.createElement("p");em.className="badge";em.style.cssText="text-align:center;padding:26px 12px;font-size:17px;line-height:1.9";em.textContent=stories.length===0?(lang==="ar"?"⏳ لسه بنحمّل الحواديت... لو طوّلت، اقفل الصفحة وافتحها تاني":"⏳ Still loading stories... if it takes long, close and reopen the page"):(lang==="ar"?"👀 مفيش حواديت بالاختيارات دي. جرّب اختيار تاني":"👀 No stories match these picks. Try another one");g.append(em);
   if(stories.length>0&&(cat!=="all"||topic!=="all"||slot!=="all")){const rb=document.createElement("button");rb.className="primary";rb.style.cssText="display:block;margin:12px auto 0";rb.textContent=lang==="ar"?"📚 شوف كل الحواديت":"📚 See all stories";rb.onclick=()=>{cat="all";topic="all";slot="all";localStorage.cat="all";localStorage.topic="all";render()};g.append(rb)}}
 
 }
@@ -222,9 +230,22 @@ au.onended=()=>{logged={};if(cur){delete posMap[cur.id];localStorage.pos=JSON.st
 let tm=null,fade=null;function setTimer(m){if(m){localStorage.night="1";document.body.classList.add("kd-night")}clearInterval(tm);clearInterval(fade);au.volume=1;$("tmState").textContent="";if(!m)return;let end=Date.now()+m*60000;
  tm=setInterval(()=>{const r=end-Date.now();$("tmState").textContent=Math.ceil(r/60000)+" "+T[lang].min+" "+T[lang].left;
   if(r<=30000){au.volume=Math.max(0,r/30000)}if(r<=0){clearInterval(tm);au.pause();au.volume=1;$("tmState").textContent=""}},1000)}
+window.HOKOSH_STORIES=[];
+window.COVER_FIX={
+ "1356990f-01e5-4353-ae3c-e2db1f1224f2": "anim/4-zcov-m1.webp",
+ "7d1e8f91-8dff-442e-ae5c-e7038e49a63b": "anim/5-zcov-m2.webp",
+ "06324e2b-7f67-4080-9b2e-f3e10bedd8c9": "anim/6-zcov-m3.webp",
+ "338a943b-b456-4cd4-bc1a-fa39d70e0e33": "anim/7-zcov-l1.webp",
+ "8243cd68-182a-46cb-941e-255969c687be": "anim/8-zcov-l2.webp",
+ "2a05bcaf-8566-402f-9e30-7d44772a92c6": "anim/9-zcov-l3.webp",
+ "3b73e483-e7a4-499e-be50-e47a8d4dd447": "anim/10-zcov-d1.webp",
+ "49ec788c-b737-44ac-8f00-6b2de4b053ec": "anim/11-zcov-d2.webp",
+ "c95a0884-0f68-4906-b6f6-92358d3cbf26": "anim/12-zcov-d3.webp"
+};
+function applyFixes(){stories.forEach(s=>{if(window.COVER_FIX[s.id])s.cover=window.COVER_FIX[s.id]})}
 window.__render=render;
 window.addEventListener("popstate",()=>{histPushed=false;
  if($("reader").innerHTML){$("reader").innerHTML="";try{au.pause()}catch(e){};$("player").classList.remove("on");return}
  if(typeof window.__closeDeep==="function"&&window.__closeDeep())return});
-load().then(()=>{render();typeof EXT!=="undefined"&&EXT.init();if(location.hash.startsWith("#play=")){const s=stories.find(x=>x.id===location.hash.slice(6));if(s)open(s,false)}});
+load().then(()=>{applyFixes();render();typeof EXT!=="undefined"&&EXT.init();if(location.hash.startsWith("#play=")){const s=stories.find(x=>x.id===location.hash.slice(6));if(s)open(s,false)}});
 if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
