@@ -1,3 +1,156 @@
+window.EXTRA_STORIES=[
+ {
+  "id": "x-jl1",
+  "series": "joshua",
+  "voice": "generated",
+  "topic": "values",
+  "age": "3-6",
+  "slot": "lunch",
+  "emoji": "🥒",
+  "cover": "anim/1-cover-jl1.webp",
+  "published": true,
+  "versions": [
+   {
+    "lang": "ar",
+    "title": "جوشا وطبق الكوسة",
+    "body": "جوشا شاف على السفرة طبق كوسة أخضر، وقال بسرعة: أنا مش بحب ده!\nماما ضحكت وقالت: جرّب لقمة واحدة بس، وبعدها قول رأيك.\nجوشا خد لقمة صغيرة… وبصّ بعينه وقال: ده طعمه حلو أوي! وخلّص الطبق كله.\nاتعلم جوشا إن ما نرفضش حاجة قبل ما نجرّبها.",
+    "audio": "anim/23-audio-x-jl1.mp3"
+   },
+   {
+    "lang": "en",
+    "title": "Joshua and the zucchini plate",
+    "body": "Joshua saw a green plate of zucchini on the table and said: I don't like that!\nMum smiled: try just one bite, then tell me.\nJoshua took a small bite and his eyes went wide: this is really tasty! He finished the whole plate.\nJoshua learned never to refuse something before trying it.",
+    "audio": null
+   }
+  ]
+ },
+ {
+  "id": "x-jl2",
+  "series": "joshua",
+  "voice": "generated",
+  "topic": "values",
+  "age": "3-6",
+  "slot": "lunch",
+  "emoji": "🍲",
+  "cover": "anim/29-cover-jl2.webp",
+  "published": true,
+  "versions": [
+   {
+    "lang": "ar",
+    "title": "جوشا وسفرة الجيران",
+    "body": "الجيران كانوا بيطبخوا غدا، وريحة الأكل وصلت لحد بيت جوشا.\nماما حطّت طبق من أكلنا وقالت: خد الطبق ده للجيران.\nجوشا ودّى الطبق، والجيران فرحوا أوي، وبعتوا له طبق تاني مليان.\nاتعلم جوشا إن اللي بيشارك بيلاقي أحلى وأكتر.",
+    "audio": "anim/24-audio-x-jl2.mp3"
+   },
+   {
+    "lang": "en",
+    "title": "Joshua and the neighbours' lunch",
+    "body": "The neighbours were cooking lunch and the smell reached Joshua's house.\nMum filled a plate with their own food: take this to the neighbours.\nJoshua delivered it, the neighbours were delighted, and sent back a full plate.\nJoshua learned that sharing brings back more than you give.",
+    "audio": null
+   }
+  ]
+ },
+ {
+  "id": "x-jl3",
+  "series": "joshua",
+  "voice": "generated",
+  "topic": "values",
+  "age": "3-6",
+  "slot": "lunch",
+  "emoji": "🌾",
+  "cover": "anim/30-cover-jl3.webp",
+  "published": true,
+  "versions": [
+   {
+    "lang": "ar",
+    "title": "جوشا وغدا في الحقل",
+    "body": "جوشا راح الحقل مع جده الصبح، وساعده يجمع الخضار في السلة.\nلما الشمس بقت عالية، قعدوا ياكلوا الغدا تحت الشجرة.\nجده قال: كل لقمة على السفرة جاية من شغل إيدينا ومن رزق ربنا.\nجوشا بقى يقول شكرًا قبل ما ياكل، ويحترم كل لقمة.",
+    "audio": "anim/25-audio-x-jl3.mp3"
+   },
+   {
+    "lang": "en",
+    "title": "Joshua and lunch in the field",
+    "body": "Joshua went to the field with his grandfather and helped fill the basket with vegetables.\nWhen the sun rose high they sat and ate lunch under a tree.\nGrandfather said: every bite on the table comes from our own work and God's gift.\nJoshua now says thank you before eating and respects every bite.",
+    "audio": null
+   }
+  ]
+ },
+ {
+  "id": "x-gl1",
+  "series": "girl",
+  "voice": "generated",
+  "topic": "values",
+  "age": "3-6",
+  "slot": "day",
+  "emoji": "🎈",
+  "cover": "anim/4-cover-gl1.webp",
+  "published": true,
+  "versions": [
+   {
+    "lang": "ar",
+    "title": "مريم والبالونة الحمرا",
+    "body": "مريم كانت بتلعب بالبالونة الحمرا، والهوا خدها وعلّقها في فرع شجرة عالي.\nمريم خافت تطلب مساعدة، وقعدت لوحدها زعلانة.\nبعد شوية قالت لعمها: ممكن تساعدني؟\nعمها طلّعها لها، ومريم اتعلمت إن طلب المساعدة شجاعة، مش عيب.",
+    "audio": "anim/26-audio-x-gl1.mp3"
+   },
+   {
+    "lang": "en",
+    "title": "Mariam and the red balloon",
+    "body": "Mariam was playing with her red balloon when the wind lifted it into a high branch.\nShe was shy to ask for help and sat sad and alone.\nThen she told her uncle: can you help me?\nHe got it down, and Mariam learned that asking for help is brave, not shameful.",
+    "audio": null
+   }
+  ]
+ },
+ {
+  "id": "x-gl2",
+  "series": "girl",
+  "voice": "generated",
+  "topic": "values",
+  "age": "3-6",
+  "slot": "morning",
+  "emoji": "🌱",
+  "cover": "anim/5-cover-gl2.webp",
+  "published": true,
+  "versions": [
+   {
+    "lang": "ar",
+    "title": "سلمى والزرعة الصغيرة",
+    "body": "سلمى زرعت حبة صغيرة في كوباية طين، وسقيتها كل يوم الصبح.\nيوم ويومين وثلاثة… مفيش حاجة ظهرت، وسلمى زهقت.\nماما قالت لها: الزرعة محتاجة وقت، كمّلي سقيها.\nوفي يوم لقت ورقة خضرا صغيرة، وسلمى اتعلمت إن الصبر بيفرّح.",
+    "audio": "anim/27-audio-x-gl2.mp3"
+   },
+   {
+    "lang": "en",
+    "title": "Salma and the little sprout",
+    "body": "Salma planted a little seed in a clay cup and watered it every morning.\nOne day, two, three… nothing showed, and Salma grew tired of waiting.\nMum said: the plant needs time, keep watering.\nOne morning she found a tiny green leaf, and learned that patience brings joy.",
+    "audio": null
+   }
+  ]
+ },
+ {
+  "id": "x-gl3",
+  "series": "girl",
+  "voice": "generated",
+  "topic": "animals",
+  "age": "3-6",
+  "slot": "night",
+  "emoji": "🐈",
+  "cover": "anim/6-cover-gl3.webp",
+  "published": true,
+  "versions": [
+   {
+    "lang": "ar",
+    "title": "نور والقطة اللي ضاعت",
+    "body": "بالليل، نور سمعت صوت صغير تحت البلكونة، ونزلت لقت قطة صغيرة خايفة.\nنور جابتلها لبن، وقعدت جمبها لحد ما هديت.\nالصبح لقوا صاحب القطة بيدور عليها، ونور رجّعتها له.\nاتعلمت نور إن المسؤولية إنك تراعي اللي بين إيديك، وتوصّله لأصحابه.",
+    "audio": "anim/28-audio-x-gl3.mp3"
+   },
+   {
+    "lang": "en",
+    "title": "Noor and the lost kitten",
+    "body": "At night Noor heard a small sound under the balcony and found a frightened little cat.\nShe brought milk and sat beside it until it calmed down.\nIn the morning its owner was searching for it, and Noor gave it back.\nNoor learned that responsibility means caring for what is with you and returning it to its people.",
+    "audio": null
+   }
+  ]
+ }
+];
+
 const C=window.CFG||{},LIVE=!!(C.SUPABASE_URL&&C.SUPABASE_ANON_KEY);
 const T={ar:{vGen:"صوت مولَّد",vMahmoud:"بصوت محمود",vGenLong:"صوت راوي مولَّد بالذكاء الاصطناعي (مش صوت محمود)",ttl:"🏡 بيت الحكّاء",heroM:"🌅 حدوتة الصبح",heroL:"🍽️ حدوتة الغدا",heroD:"☀️ حدوتة النهار",heroN:"🌙 حدوتة الليلة",all:"الكل",fav:"⭐ المفضلة",settings:"الإعدادات",auto:"شغّل الحدوتة اللي بعدها تلقائياً",timer:"مؤقت النوم:",min:"د",off:"إيقاف",left:"باقي",share:"مشاركة",copied:"اتنسخ اللينك",voice:"🔊 الأصوات دي مولّدة بالذكاء الاصطناعي ما عدا اللي بصوت محمود",noaudio:"الصوت لسه ما اتضافش",play:"شغّل",read:"اقرأ",morning:"الصباح",lunch:"الغدا",day:"النهار",night:"النوم",cont:"⏯️ كمّل من حيث ما وقفت",back:"↩ رجوع للحواديت"},
 en:{vGen:"Generated voice",vMahmoud:"In Mahmoud's voice",vGenLong:"Generated narrator voice (not Mahmoud)",ttl:"🏡 The Storyteller's House",heroM:"🌅 Morning story",heroL:"🍽️ Lunchtime story",heroD:"☀️ Afternoon story",heroN:"🌙 Tonight's story",all:"All",fav:"⭐ Favorites",settings:"Settings",auto:"Autoplay next story",timer:"Sleep timer:",min:"min",off:"Off",left:"left",share:"Share",copied:"Link copied",voice:"🔊 Voices are AI generated except the ones recorded by Mahmoud",noaudio:"Audio not added yet",play:"Play",read:"Read",morning:"Morning",lunch:"Lunch",day:"Day",night:"Night",cont:"⏯️ Continue where you left off",back:"↩ Back to stories"}};
