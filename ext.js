@@ -4,14 +4,15 @@ const L={ar:{nav:["📚 الحواديت","✨ باسم طفلك","🎮 ألعا
 en:{nav:["📚 Stories","✨ Your child","🎮 Games","🎬 Animated","⚙️ Settings"],name:"Child's name",friend:"Friend's name (optional)",animal:"Favorite animal (bunny, lion, cat...)",boy:"Boy",girl:"Girl",age:"Age",ages:[["toddler","🍼 1-3"],["young","👶 3-5"],["mid","🧒 6-8"],["big","🧑 9-12"],["teen","🧑‍🎓 13+"]],world:"Pick a world",rand:"🎲 Random world",make:"Make my story ✨",needName:"Type the child's name first.",read:"🔊 Read aloud with your device",stop:"Stop",note:"20 worlds, each with its own written place, problem and solution, and your child's name is placed inside. Not AI and not newly generated each time. Nothing is saved or sent from this page.",noVoice:"Read aloud is not available on this device.",readArEgy:"Reading with an Egyptian voice from your device...",readAr:"Reading with an Arabic voice from your device (not necessarily Egyptian)...",readNo:"Your device has no Arabic voice, trying its default voice...",back:"↩ Back",games:"Games",howPlay:"🎮 Play alone or with a friend?",solo:"👤 Just me",duo:"👥 Two players",kids:"👨‍👩‍👧 Child profiles",kidsHint:"Save each child's name and age and pick one with a tap. Stored on this device only.",saveKid:"➕ Save name and age",kidNeed:"Type the name first.",del:"Delete",studio:"✍️ Owner dashboard (upload and edit stories)",pushT:"🔔 Nightly story reminder",pushHint:"A notification every evening reminding you of the bedtime story. On iPhone: first add this page to your Home Screen (Share, then Add to Home Screen), then come back and tap the button.",pushOn:"Turn on the daily reminder",pushOff:"Turn off the reminder",pushDone:"✅ Reminder is on",pushRemoved:"Reminder off",pushNo:"Notifications are not available on this device. On iPhone you must add the page to the Home Screen first.",pushDenied:"Notifications are blocked in browser settings.",coverFor:"A story made for",snd:"🔊 Game sounds",sndHint:"A soft sound with each move, and cheers when someone wins.",fav:"⭐ Favorites",night:"🌙 Night mode",nightHint:"Soft dim colors before bed. Turns on automatically with the sleep timer."}};
 const ls=(k,d)=>{try{return JSON.parse(localStorage[k])}catch(e){return d}};
 function __snap(){return {app:1,tab:tab,cat:(typeof cat!=="undefined"?cat:"all")}}
-function __pushLvl(){setTimeout(()=>{try{history.pushState(__snap(),"")}catch(e){}},0)}
+function __pushLvl(){try{history.pushState(__snap(),"")}catch(e){}}
+function __syncLvl(){try{history.replaceState(__snap(),"")}catch(e){}}
 function __back(){try{if(history.state&&history.state.app){history.back();return}}catch(e){}__goUp()}
 function __goUp(){const rd=E("reader");if(rd&&rd.innerHTML){rd.innerHTML="";try{au.pause()}catch(e){}E("player").classList.remove("on");return true}
  if(openGame>=0){closeGame();drawGames();return true}
  if(animSt){animSt=null;drawAnim();return true}
  if(tab!==0){tab=0;show();return true}
  return false}
-window.__pushLvl=__pushLvl;window.__back=__back;
+window.__pushLvl=__pushLvl;window.__back=__back;window.__syncLvl=__syncLvl;
 window.addEventListener("popstate",ev=>{const s=ev.state||{tab:0,cat:"all"};
  const rd=E("reader");if(rd&&rd.innerHTML){rd.innerHTML="";try{au.pause()}catch(e){}E("player").classList.remove("on")}
  if(openGame>=0)closeGame();
@@ -19,12 +20,17 @@ window.addEventListener("popstate",ev=>{const s=ev.state||{tab:0,cat:"all"};
  tab=(typeof s.tab==="number")?s.tab:0;
  if(s.cat&&typeof cat!=="undefined"){cat=s.cat;localStorage.cat=cat}
  show()});
+function __mkBack(){if(document.getElementById("fback"))return;const b=document.createElement("button");b.id="fback";b.className="fback";b.type="button";b.textContent="\u21a9 \u0631\u062c\u0648\u0639";b.onclick=()=>{__back()};document.body.append(b);__updBack()}
+function __updBack(){const b=document.getElementById("fback");if(!b)return;const rd=E("reader");const on=!!(tab!==0||(rd&&rd.innerHTML)||openGame>=0||animSt);b.hidden=!on}
+window.__updBack=__updBack;
+window.addEventListener("DOMContentLoaded",__mkBack);setTimeout(__mkBack,600);
+
 let tab=0,gen={name:"",friend:"",animal:"",gender:"boy",age:"mid",world:0,story:null},kids=ls("kids",[]),openGame=-1,gameMode="",favG=ls("favGames",[]);
 const t=()=>L[lang];
 function el(tag,attrs={},...kids){const e=document.createElement(tag);for(const[k,v]of Object.entries(attrs)){if(k==="class")e.className=v;else if(k.startsWith("on"))e[k]=v;else e.setAttribute(k,v)}kids.flat().forEach(c=>e.append(c));return e}
 const Snd={ctx:null,on(){return localStorage.snd!=="0"},ac(){try{if(!this.ctx)this.ctx=new(window.AudioContext||window.webkitAudioContext)();if(this.ctx.state==="suspended")this.ctx.resume();return this.ctx}catch(e){return null}},tone(f,d,ty,g,w){if(!this.on())return;const c=this.ac();if(!c)return;try{d=d||.12;ty=ty||"sine";g=g||.12;w=w||0;const o=c.createOscillator(),v=c.createGain();o.type=ty;o.frequency.value=f;const t0=c.currentTime+w;v.gain.setValueAtTime(0,t0);v.gain.linearRampToValueAtTime(g,t0+.01);v.gain.exponentialRampToValueAtTime(.001,t0+d);o.connect(v);v.connect(c.destination);o.start(t0);o.stop(t0+d+.05)}catch(e){}},tick(){this.tone(660,.07,"sine",.06)},pop(){this.tone(540,.09,"triangle",.1);this.tone(810,.1,"triangle",.09,.07)},win(){const fs=[523,659,784,1047];for(let i=0;i<fs.length;i++)this.tone(fs[i],.18,"triangle",.13,i*.1)},oh(){this.tone(240,.18,"sine",.08);this.tone(190,.24,"sine",.07,.1)}};
 function nav(){const n=E("nav");n.innerHTML="";t().nav.forEach((x,i)=>n.append(el("button",{class:i===tab?"on":"",onclick:()=>{if(i!==tab)__pushLvl();tab=i;if(i!==2&&openGame>=0)closeGame();show()}},x)))}
-function show(){if(tab!==3&&(animSt||animToken)){animSt=null;animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}}["pStories","pGen","pGames","pAnim","pSet"].forEach((id,i)=>E(id).hidden=i!==tab);if(tab===0&&window.__render)window.__render();nav();if(tab===1)drawGen();if(tab===2)drawGames();if(tab===3)drawAnim();if(tab===4)drawSet();document.body.classList.toggle("kd-night",localStorage.night==="1")}
+function show(){if(tab!==3&&(animSt||animToken)){animSt=null;animToken=null;clearTimeout(animTimer);try{speechSynthesis.cancel()}catch(e){}}["pStories","pGen","pGames","pAnim","pSet"].forEach((id,i)=>E(id).hidden=i!==tab);if(tab===0&&window.__render)window.__render();nav();if(tab===1)drawGen();if(tab===2)drawGames();if(tab===3)drawAnim();if(tab===4)drawSet();document.body.classList.toggle("kd-night",localStorage.night==="1");try{__updBack()}catch(e){}}
 // ---------- generator
 function pickVoice(){const vs=speechSynthesis.getVoices();const egy=vs.find(v=>/ar[-_]EG/i.test(v.lang));if(egy)return[egy,"egy"];const ar=vs.find(v=>/^ar/i.test(v.lang));return[ar||null,ar?"ar":"none"]}
 let msg="";
