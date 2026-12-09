@@ -32,6 +32,8 @@
       '-webkit-mask-image:linear-gradient(to top,#0000 0%,#000 16%);mask-image:linear-gradient(to top,#0000 0%,#000 16%);'+
       'animation:bhidle 4.2s ease-in-out infinite}'+
     '#intro .char.talk{opacity:0;transition:opacity .06s linear}'+
+    'body:has(#trialOver) #greetWrap{display:none!important}'+
+
     '#intro.talk .char{animation:bhtalk .34s steps(1) infinite,bhidle 4.2s ease-in-out infinite}'+
     '@keyframes bhidle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.6%) scale(1.012)}}'+
     '@keyframes bhtalk{0%{filter:none}50%{filter:brightness(1.04)}}'+
