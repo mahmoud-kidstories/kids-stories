@@ -32,6 +32,18 @@ const TOPICS=[["all","✨",{ar:"الكل",en:"All"}],["animals","🦁",{ar:"حي
 const topicOk=s=>topic==="all"||s.topic===topic;
 function ageOrd(l){try{const KD=JSON.parse(localStorage.kids||"[]"),kid=KD.find(k=>k.name===(localStorage.kidActive||""));return kid?[...l].sort((a,b)=>((b.age===kid.age?1:0)-(a.age===kid.age?1:0))):l}catch(e){return l}}
 function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+  try{
+    var RL=document.querySelectorAll(".rowlab"), rlAr=["السلسلة","الموضوع","وقت اليوم"], rlEn=["Series","Topic","Time of day"];
+    for(var ri=0;ri<RL.length&&ri<3;ri++){RL[ri].textContent=lang==="ar"?rlAr[ri]:rlEn[ri];}
+    var gb=document.getElementById("greetBtn");
+    if(gb){var gs=gb.querySelector("span:last-child"); if(gs) gs.textContent=lang==="ar"?"اسمع ترحيب "+(typeof CFG!=="undefined"&&CFG.NAME?CFG.NAME:""):"Hear the welcome"; gb.setAttribute("aria-label",lang==="ar"?"اسمع الترحيب":"Hear the welcome");}
+    var ph=document.querySelector("#grid .pick-hint");
+    if(ph&&ph.childNodes.length){var phEn=ph.querySelector(".en"); if(lang==="en"){ph.childNodes[0].nodeValue=""; if(phEn)phEn.style.display="block";} else {ph.childNodes[0].nodeValue="اختار سلسلة أو موضوع أو وقت ✨"; if(phEn)phEn.style.display="block";}}
+    var bks=document.querySelectorAll("button,.gback");
+    for(var bi=0;bi<bks.length;bi++){var be=bks[bi]; if(be.children.length) continue; var bt=be.textContent.trim(); if(lang==="en"&&bt==="رجوع") be.textContent="↩ Back"; else if(lang==="ar"&&bt==="↩ Back") be.textContent="رجوع";}
+    document.title=lang==="ar"?"بيت الحكّاء":"The Storyteller's House";
+  }catch(e){}
+
  $("ttl").textContent=t.ttl;$("langBtn").textContent=lang==="ar"?"EN":"عربي";$("stT").textContent=t.settings;$("autoL").textContent=t.auto;$("tmL").textContent=t.timer;$("voiceNote").textContent=t.voice;
  const slots=["all","morning","lunch","day","night"];$("tabs").innerHTML="";
  slots.forEach(k=>{const b=document.createElement("button");b.textContent=k==="all"?t.all:t[k];if(k===slot)b.className="on";b.onclick=()=>{slot=k;render()};$("tabs").append(b)});
