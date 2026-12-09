@@ -1,0 +1,130 @@
+/* بيت الحكّاء — عمو حكّش intro.
+   Assets (all optional except IMG):
+     IMG     transparent PNG of عمو حكّش, front facing, ~800x800
+     IMG_TALK second frame, mouth open, same framing
+     AUDIO   the approved greeting, one swappable file
+*/
+(function(){
+  var CFG={
+    IMG:'2-hokosh.png',
+    IMG_TALK:'3-hokosh-talk-open.png',
+    AUDIO:'1-hokosh-welcome-approved-line.mp3',
+    LINE:'أهلا بيكم في بيت الحكّاء. استمتعوا، واختاروا حكايتكم.',
+    NAME:'عمو حكّش'
+  };
+  var KEY='bh_intro_done';
+  var au=null, overlay=null, started=false, closing=false;
+
+  function css(){
+    if(document.getElementById('greetCss')) return;
+    var s=document.createElement('style'); s.id='greetCss';
+    s.textContent=
+    '#greetBtn{display:inline-flex;align-items:center;gap:8px;margin:2px auto 10px;padding:8px 14px 8px 10px;border-radius:999px;'+
+      'border:1px solid rgba(255,209,102,.5);background:rgba(255,209,102,.12);color:#ffe0a3;font-family:inherit;font-weight:700;'+
+      'font-size:.86rem;cursor:pointer;min-height:44px}#greetBtn:hover{background:rgba(255,209,102,.2)}'+
+      '#greetBtn.on{background:rgba(255,209,102,.3);border-color:#ffd166}#greetWrap{text-align:center}'+
+    '#intro{position:fixed;inset:0;z-index:9997;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;'+
+      'padding:24px 20px 34px;text-align:center;background:radial-gradient(circle at 50% 28%,#1d2754,#0a0f22 72%);opacity:1;transition:opacity .5s}'+
+    '#intro.out{opacity:0}'+
+    '#intro .stage{position:relative;width:min(78vw,320px);aspect-ratio:1/1;display:flex;align-items:flex-end;justify-content:center}'+
+    '#intro .glow{position:absolute;inset:auto 0 6% 0;height:52%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,196,90,.32),rgba(255,196,90,0) 70%);filter:blur(6px)}'+
+    '#intro .char{position:absolute;inset:0;background-repeat:no-repeat;background-position:center bottom;background-size:contain;'+
+      'animation:bhidle 4.2s ease-in-out infinite}'+
+    '#intro .char.talk{opacity:0;transition:opacity .06s linear}'+
+    '#intro.talk .char{animation:bhtalk .34s steps(1) infinite,bhidle 4.2s ease-in-out infinite}'+
+    '@keyframes bhidle{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-1.6%) scale(1.012)}}'+
+    '@keyframes bhtalk{0%{filter:none}50%{filter:brightness(1.04)}}'+
+    '#intro .who{font-family:"Baloo Bhaijaan 2","Cairo",sans-serif;font-size:1.45rem;color:#ffd166;font-weight:800;margin:2px 0 0}'+
+    '#intro .line{margin:2px 0 0;color:#dfe6ff;font-size:.98rem;line-height:1.8;max-width:330px}'+
+    '#intro .go{margin-top:8px;border:0;border-radius:999px;padding:14px 28px;min-height:52px;font-family:inherit;font-weight:800;'+
+      'font-size:1rem;background:linear-gradient(180deg,#ffd980,#ffc23d);color:#20180a;cursor:pointer;box-shadow:0 10px 24px rgba(255,194,61,.3)}'+
+    '#intro .skip{background:none;border:0;color:#8e9ac4;font-family:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px}'+
+    '@media (prefers-reduced-motion:reduce){#intro .char,#intro.talk .char{animation:none}}';
+    (document.head||document.documentElement).appendChild(s);
+  }
+
+  function paint(){
+    var a=document.querySelector('#intro .char.base'), b=document.querySelector('#intro .char.talk');
+    if(a) a.style.backgroundImage='url("'+CFG.IMG+'")';
+    if(b) b.style.backgroundImage='url("'+CFG.IMG_TALK+'")';
+    new Image().src=CFG.IMG; new Image().src=CFG.IMG_TALK;
+  }
+  var tick=null;
+  function startTalk(){
+    var b=document.querySelector('#intro .char.talk'); if(!b) return;
+    clearInterval(tick);
+    var open=false;
+    tick=setInterval(function(){ open=!open; b.style.opacity=open?'1':'0'; },125);
+  }
+  function stopTalk(){
+    clearInterval(tick); tick=null;
+    var b=document.querySelector('#intro .char.talk'); if(b) b.style.opacity='0';
+  }
+
+  function audio(){
+    if(!au){
+      au=new Audio(CFG.AUDIO); au.preload='auto'; au.setAttribute('playsinline','');
+      au.addEventListener('play',function(){ setOn(true); startTalk(); });
+      au.addEventListener('ended',function(){ setOn(false); stopTalk(); finish(); });
+      au.addEventListener('pause',function(){ setOn(false); stopTalk(); });
+      au.addEventListener('error',function(){ finish(); });
+    }
+    return au;
+  }
+  function setOn(v){ var b=document.getElementById('greetBtn'); if(b){ if(v) b.classList.add('on'); else b.classList.remove('on'); } }
+  function mark(){ try{ sessionStorage.setItem(KEY,'1'); }catch(e){} }
+  function play(){
+    var a=audio(); try{ a.currentTime=0; }catch(e){}
+    var p=a.play();
+    if(p&&p.then) p.then(mark).catch(function(){});
+    else mark();
+  }
+  function finish(){
+    if(!overlay||closing) return;
+    closing=true; mark(); stopTalk();
+    var o=overlay; overlay=null;
+    o.classList.add('out');
+    setTimeout(function(){ if(o&&o.parentNode) o.parentNode.removeChild(o); },520);
+  }
+
+  function build(){
+    if(overlay||document.getElementById('intro')) return;
+    if(document.getElementById('trialOver')) return;      // expired trial screen wins
+    overlay=document.createElement('div');
+    overlay.id='intro';
+    overlay.setAttribute('role','dialog'); overlay.setAttribute('aria-modal','true');
+    overlay.setAttribute('aria-label','ترحيب '+CFG.NAME);
+    overlay.innerHTML='<div class="stage"><div class="glow"></div><div class="char base" role="img" aria-label="'+CFG.NAME+'"></div><div class="char talk" aria-hidden="true"></div></div>'+
+      '<h2 class="who">'+CFG.NAME+'</h2><p class="line">'+CFG.LINE+'</p>'+
+      '<button class="go" id="introGo" type="button">▶ اسمعني</button>'+
+      '<button class="skip" id="introSkip" type="button">تخطي</button>';
+    document.body.appendChild(overlay);
+    paint();
+    document.getElementById('introGo').addEventListener('click',function(e){ e.stopPropagation(); play(); this.textContent='🔊 بيتكلم...'; });
+    document.getElementById('introSkip').addEventListener('click',function(e){ e.stopPropagation(); finish(); });
+    overlay.addEventListener('pointerdown',function(){ if(!started){ started=true; play(); } },{once:true});
+    play(); // succeeds only if the browser allows it; otherwise the first tap does it
+  }
+
+  function pill(){
+    var b=document.getElementById('greetBtn'); if(b) return b;
+    var wrap=document.createElement('div'); wrap.id='greetWrap';
+    b=document.createElement('button'); b.id='greetBtn'; b.type='button';
+    b.setAttribute('aria-label','اسمع ترحيب '+CFG.NAME);
+    b.innerHTML='<span aria-hidden="true">🔊</span><span>اسمع ترحيب '+CFG.NAME+'</span>';
+    b.addEventListener('click',function(e){ e.stopPropagation(); play(); });
+    wrap.appendChild(b);
+    var anchor=document.getElementById('credit')||document.querySelector('header');
+    if(anchor&&anchor.parentNode) anchor.parentNode.insertBefore(wrap, anchor.nextSibling);
+    else document.body.insertBefore(wrap, document.body.firstChild);
+    return b;
+  }
+
+  function start(){
+    css(); pill();
+    var seen=false; try{ seen=sessionStorage.getItem(KEY)==='1'; }catch(e){}
+    if(!seen) build();
+  }
+  if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
+  setTimeout(start,900);
+})();
