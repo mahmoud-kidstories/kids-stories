@@ -77,12 +77,13 @@
   function play(){
     var a=audio(); try{ a.currentTime=0; }catch(e){}
     var p=a.play();
-    if(p&&p.then) p.then(mark).catch(function(){});
-    else mark();
+    if(p&&p.then){ p.then(mark).catch(function(){}); return p; }
+    mark(); return null;
   }
   function finish(){
     if(!overlay||closing) return;
     closing=true; mark(); stopTalk();
+    if(au&&!au.paused){ try{ au.pause(); }catch(e){} }
     var o=overlay; overlay=null;
     o.classList.add('out');
     setTimeout(function(){ if(o&&o.parentNode) o.parentNode.removeChild(o); },520);
@@ -101,10 +102,17 @@
       '<button class="skip" id="introSkip" type="button">تخطي</button>';
     document.body.appendChild(overlay);
     paint();
-    document.getElementById('introGo').addEventListener('click',function(e){ e.stopPropagation(); play(); this.textContent='🔊 بيتكلم...'; });
+    var go=document.getElementById('introGo');
+    go.addEventListener('click',function(e){
+      e.stopPropagation(); started=true;
+      var p=play(); go.textContent='🔊 بيتكلم...';
+      if(p&&p.catch) p.catch(function(){ go.textContent='▶ اسمعني'; });
+    });
     document.getElementById('introSkip').addEventListener('click',function(e){ e.stopPropagation(); finish(); });
-    overlay.addEventListener('pointerdown',function(){ if(!started){ started=true; play(); } },{once:true});
-    play(); // succeeds only if the browser allows it; otherwise the first tap does it
+    overlay.addEventListener('pointerdown',function(ev){
+      if(ev.target&&ev.target.closest&&ev.target.closest('#introSkip')) return;
+      if(!started){ started=true; var p=play(); if(p&&p.catch) p.catch(function(){}); }
+    },{once:true});
   }
 
   function pill(){
