@@ -6,8 +6,8 @@
 */
 (function(){
   var CFG={
-    IMG:'2-hokosh.png',
-    IMG_TALK:'3-hokosh-talk-open.png',
+    IMG:'1-hokosh-full.png',
+    IMG_TALK:'2-hokosh-full-talk.png',
     AUDIO:'1-hokosh-welcome-approved-line.mp3',
     LINE:'أهلا بيكم في بيت الحكّاء. استمتعوا، واختاروا حكايتكم.',
     NAME:'عمو حكّش'
@@ -96,6 +96,19 @@
     setTimeout(function(){ if(o&&o.parentNode) o.parentNode.removeChild(o); },520);
   }
 
+  function fitStage(){
+    if(!overlay) return;
+    var st=overlay.querySelector('.stage'); if(!st) return;
+    var im=new Image();
+    im.onload=function(){
+      var w=im.naturalWidth, h=im.naturalHeight; if(!w||!h) return;
+      var maxW=Math.min(window.innerWidth*0.78,320), maxH=window.innerHeight*0.62, ar=w/h, bw, bh;
+      if(ar>=1){ bw=Math.min(maxW,maxH*ar); bh=bw/ar; } else { bh=Math.min(maxH,maxW/ar); bw=bh*ar; }
+      st.style.width=bw+'px'; st.style.height=bh+'px'; st.style.aspectRatio=w+'/'+h;
+    };
+    im.src=CFG.IMG;
+  }
+
   function build(){
     if(overlay||document.getElementById('intro')) return;
     if(document.getElementById('trialOver')) return;      // expired trial screen wins
@@ -110,6 +123,7 @@
       '<div class="cred">تصميم وتطوير: محمود عبد الرحمن</div>';
     document.body.appendChild(overlay);
     paint();
+    fitStage();
     var go=document.getElementById('introGo');
     go.addEventListener('click',function(e){
       e.stopPropagation(); started=true;
