@@ -57,12 +57,35 @@
     if(b) b.style.backgroundImage='url("'+CFG.IMG_TALK+'")';
     new Image().src=CFG.IMG; new Image().src=CFG.IMG_TALK;
   }
-  var tick=null;
+  var tick=null, env=null, envAsked=false;
+  function loadEnv(){
+    if(env||envAsked) return; envAsked=true;
+    try{
+      fetch(CFG.AUDIO).then(function(r){ return r.arrayBuffer(); }).then(function(b){
+        var OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;
+        return new OC(1,1,44100).decodeAudioData(b);
+      }).then(function(buf){
+        var d=buf.getChannelData(0), sr=buf.sampleRate, win=Math.max(1,Math.round(sr*0.02));
+        var n=Math.ceil(d.length/win), out=new Float32Array(n), i, j, s, c, mx=0;
+        for(i=0;i<n;i++){ s=0; c=0; for(j=i*win;j<Math.min((i+1)*win,d.length);j++){ s+=d[j]*d[j]; c++; } out[i]=Math.sqrt(s/(c||1)); if(out[i]>mx) mx=out[i]; }
+        if(mx>0) for(i=0;i<n;i++) out[i]=out[i]/mx;
+        env={levels:out, win:0.02};
+      }).catch(function(){ env=null; });
+    }catch(e){ env=null; }
+  }
   function startTalk(){
     var b=document.querySelector('#intro .char.talk'); if(!b) return;
-    clearInterval(tick);
-    var open=false;
-    tick=setInterval(function(){ open=!open; b.style.opacity=open?'1':'0'; },125);
+    clearInterval(tick); loadEnv();
+    var open=false, hold=0, flop=false;
+    tick=setInterval(function(){
+      var lvl=null;
+      if(env&&au){ var i=Math.floor(au.currentTime/env.win); if(i>=0&&i<env.levels.length) lvl=env.levels[i]; }
+      if(lvl===null){ flop=!flop; open=flop; }                 // envelope not ready yet: keep it alive
+      else if(lvl>0.18){ open=true; hold=Date.now()+45; }      // loud syllable: mouth open, hold through short gaps
+      else if(Date.now()>hold){ open=false; }                  // real pause: mouth closed
+      b.style.opacity=open?'1':'0';
+      window.__bhDbg={t:au?au.currentTime:0,lvl:lvl,open:open};
+    },30);
   }
   function stopTalk(){
     clearInterval(tick); tick=null;
