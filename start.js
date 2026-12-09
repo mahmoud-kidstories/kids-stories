@@ -1,8 +1,9 @@
-/* بيت الحكّاء — empty start: no chip selected, grid hidden until the child picks a series, a topic or a time. */
+/* بيت الحكّاء — empty start (no chip selected) + history that never leaves the app while a level remains inside. */
 (function(){
   var CHIPS='#cats,#topics,#tabs,#kidsRow,#hokosh';
   var BTNS='#cats button,#topics button,#tabs button,#kidsRow button,#hokosh button';
-  var picked=false, t=null;
+  var picked=false, t=null, readerObs=null;
+
   function css(){
     if(document.getElementById('pickCss')) return;
     var s=document.createElement('style'); s.id='pickCss';
@@ -28,14 +29,48 @@
     }
   }
   function run(){ css(); strip(); hint(); }
+
+  function st(){ try{ return history.state||{}; }catch(e){ return {}; } }
+  function base(){ var s=st(); return {app:1, tab:(typeof s.tab==='number'?s.tab:0), cat:s.cat||'all'}; }
+  function tag(kind){ try{ var s=st(); var o={}; for(var k in s) o[k]=s[k]; o.bh=kind; history.replaceState(o,''); }catch(e){} }
+  function pushLevel(kind){ try{ var o=base(); o.bh=kind; history.pushState(o,''); }catch(e){} }
+  function setup(){
+    var s=st();
+    if(!s.app||!s.bh){ var o=base(); o.bh='home'; try{ history.replaceState(o,''); }catch(e){} }
+  }
+
   document.addEventListener('click',function(e){
     var el=e.target;
     var box=el&&el.closest?el.closest(CHIPS):null;
-    if(box){ picked=true; setTimeout(run,0); setTimeout(run,150); }
+    if(!box) return;
+    picked=true;
+    var s=st();
+    if(s.bh!=='grid'&&s.bh!=='story') pushLevel('grid');
+    setTimeout(function(){ if(st().bh!=='story') tag('grid'); run(); },0);
+    setTimeout(run,150);
   },true);
-  run();
-  document.addEventListener('DOMContentLoaded',run);
-  setTimeout(run,300); setTimeout(run,1000); setTimeout(run,2200);
+
+  function watchReader(){
+    var rd=document.getElementById('reader');
+    if(!rd||readerObs) return;
+    readerObs=new MutationObserver(function(){
+      var open=!!(rd.innerHTML&&rd.innerHTML.trim());
+      if(open&&st().bh!=='story') tag('story');
+    });
+    readerObs.observe(rd,{childList:true,subtree:true});
+  }
+
+  window.addEventListener('popstate',function(){
+    var k=st().bh;
+    if(k==='story'){ return; }
+    if(k==='grid'){ picked=true; run(); return; }
+    picked=false; run();
+  });
+
+  setup(); run();
+  document.addEventListener('DOMContentLoaded',function(){ setup(); run(); watchReader(); });
+  setTimeout(function(){ run(); watchReader(); },300);
+  setTimeout(function(){ run(); watchReader(); },1000);
   try{
     new MutationObserver(function(){ if(picked||t) return; t=setTimeout(function(){ t=null; run(); },100); })
       .observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
