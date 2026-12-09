@@ -38,7 +38,9 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
         var RL=document.querySelectorAll(".rowlab"), rlAr=["السلسلة","الموضوع","وقت اليوم"], rlEn=["Series","Topic","Time of day"];
         for(var ri=0;ri<RL.length&&ri<3;ri++){var want=lang==="ar"?rlAr[ri]:rlEn[ri]; if(RL[ri].textContent!==want) RL[ri].textContent=want;}
         var gb=document.getElementById("greetBtn");
-        if(gb){var gs=gb.querySelector("span:last-child"); var gl=lang==="ar"?"اسمع ترحيب "+(typeof CFG!=="undefined"&&CFG.NAME?CFG.NAME:""):"Hear the welcome"; if(gs&&gs.textContent!==gl) gs.textContent=gl; gb.setAttribute("aria-label",lang==="ar"?"اسمع الترحيب":"Hear the welcome");}
+        if(gb){if(!window.__gbAr){window.__gbAr=gb.innerHTML;window.__gbAria=gb.getAttribute("aria-label")||"";}
+          if(lang==="en"){var gs=gb.querySelector("span:last-child"); if(gs&&gs.textContent!=="Hear the welcome") gs.textContent="Hear the welcome"; gb.setAttribute("aria-label","Hear the welcome");}
+          else{if(gb.innerHTML!==window.__gbAr) gb.innerHTML=window.__gbAr; if(window.__gbAria&&gb.getAttribute("aria-label")!==window.__gbAria) gb.setAttribute("aria-label",window.__gbAria);}}
         var ph=document.querySelector("#grid .pick-hint");
         if(ph&&ph.firstChild&&ph.firstChild.nodeType===3){var phEn=ph.querySelector(".en"); if(lang==="en"){if(ph.firstChild.nodeValue!=="")ph.firstChild.nodeValue=""; if(phEn)phEn.style.display="block";} else {var arh="اختار سلسلة أو موضوع أو وقت ✨"; if(ph.firstChild.nodeValue!==arh)ph.firstChild.nodeValue=arh; if(phEn)phEn.style.display="block";}}
         var all=document.querySelectorAll("button,.gback,a");
