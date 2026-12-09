@@ -1,18 +1,19 @@
 /* بيت الحكّاء — empty start: no chip selected, grid hidden until the child picks a series, a topic or a time. */
 (function(){
   var CHIPS='#cats,#topics,#tabs,#kidsRow,#hokosh';
+  var BTNS='#cats button,#topics button,#tabs button,#kidsRow button,#hokosh button';
   var picked=false, t=null;
   function css(){
     if(document.getElementById('pickCss')) return;
     var s=document.createElement('style'); s.id='pickCss';
-    s.textContent='#grid.no-pick .card,#grid.no-pick .skel{display:none!important}'+
+    s.textContent='#grid.no-pick>*:not(.pick-hint){display:none!important}'+
       '#grid .pick-hint{grid-column:1/-1;text-align:center;padding:28px 16px;color:#c9d2f0;line-height:1.8;font-size:1.05rem;font-weight:700}'+
       '#grid .pick-hint .en{display:block;font-size:.85rem;font-weight:600;color:#8e9ac4;margin-top:8px;direction:ltr}';
     (document.head||document.documentElement).appendChild(s);
   }
   function strip(){
     if(picked) return;
-    var bs=document.querySelectorAll(CHIPS+' button');
+    var bs=document.querySelectorAll(BTNS);
     for(var i=0;i<bs.length;i++) if(bs[i].classList.contains('on')) bs[i].classList.remove('on');
   }
   function hint(){
