@@ -43,6 +43,10 @@ function render(){const t=T[lang];document.documentElement.lang=lang;document.do
           else{if(gb.innerHTML!==window.__gbAr) gb.innerHTML=window.__gbAr; if(window.__gbAria&&gb.getAttribute("aria-label")!==window.__gbAria) gb.setAttribute("aria-label",window.__gbAria);}}
         var ph=document.querySelector("#grid .pick-hint");
         if(ph&&ph.firstChild&&ph.firstChild.nodeType===3){var phEn=ph.querySelector(".en"); if(lang==="en"){if(ph.firstChild.nodeValue!=="")ph.firstChild.nodeValue=""; if(phEn)phEn.style.display="block";} else {var arh="اختار سلسلة أو موضوع أو وقت ✨"; if(ph.firstChild.nodeValue!==arh)ph.firstChild.nodeValue=arh; if(phEn)phEn.style.display="block";}}
+        var fb=document.getElementById("fback");
+        if(fb){var ft=fb.textContent.replace(/\s+/g," ").trim();
+          if(lang==="en"&&ft!=="↩ Back"){fb.textContent="↩ Back";fb.style.direction="ltr";}
+          else if(lang==="ar"&&ft!=="↩ رجوع"){fb.textContent="↩ رجوع";fb.style.direction="rtl";}}
         var all=document.querySelectorAll("button,.gback,a");
         for(var bi=0;bi<all.length;bi++){var be=all[bi]; var bt=be.textContent.replace(/\s+/g," ").trim(); if(lang==="en"&&bt==="رجوع"){be.textContent="↩ Back";} else if(lang==="ar"&&bt==="↩ Back"){be.textContent="رجوع";}}
         var dt=lang==="ar"?"بيت الحكّاء":"The Storyteller's House"; if(document.title!==dt) document.title=dt;
