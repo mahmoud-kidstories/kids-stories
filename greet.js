@@ -42,6 +42,8 @@
     '#intro .go{margin-top:8px;border:0;border-radius:999px;padding:14px 28px;min-height:52px;font-family:inherit;font-weight:800;'+
       'font-size:1rem;background:linear-gradient(180deg,#ffd980,#ffc23d);color:#20180a;cursor:pointer;box-shadow:0 10px 24px rgba(255,194,61,.3)}'+
     '#intro .skip{background:none;border:0;color:#8e9ac4;font-family:inherit;font-size:.82rem;text-decoration:underline;cursor:pointer;padding:10px;min-height:44px}'+
+    '#intro .cred{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:.72rem;color:#7d89b4;font-family:inherit}'+
+
     '@media (prefers-reduced-motion:reduce){#intro .char,#intro.talk .char{animation:none}}';
     (document.head||document.documentElement).appendChild(s);
   }
@@ -101,7 +103,8 @@
     overlay.innerHTML='<div class="stage"><div class="glow"></div><div class="char base" role="img" aria-label="'+CFG.NAME+'"></div><div class="char talk" aria-hidden="true"></div></div>'+
       '<h2 class="who">'+CFG.NAME+'</h2><p class="line">'+CFG.LINE+'</p>'+
       '<button class="go" id="introGo" type="button">▶ اسمعني</button>'+
-      '<button class="skip" id="introSkip" type="button">تخطي</button>';
+      '<button class="skip" id="introSkip" type="button">تخطي</button>'+
+      '<div class="cred">تصميم وتطوير: محمود عبد الرحمن</div>';
     document.body.appendChild(overlay);
     paint();
     var go=document.getElementById('introGo');
