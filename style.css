@@ -12,7 +12,7 @@ button.primary{background:linear-gradient(180deg,var(--acc),var(--acc2));color:#
 button.primary:active{transform:translateY(1px) scale(.98)}
 main{padding:0 16px 120px;max-width:720px;margin:auto}
 h3{border-inline-start:4px solid var(--acc);padding-inline-start:10px;font-weight:800}
-.tabs{display:flex;gap:6px;overflow:auto;padding:4px 0 12px;scrollbar-width:none}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;overflow:visible;padding:4px 0 12px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{border-radius:14px;white-space:nowrap;padding:7px 12px;background:rgba(255,255,255,.05);border:1px solid var(--line);transition:transform .15s ease}
 .tabs button:active{transform:scale(.93)}
@@ -217,3 +217,14 @@ nav#nav button{display:inline-flex;align-items:center;justify-content:center;gap
 .fback{position:fixed;left:12px;bottom:104px;z-index:70;padding:10px 16px;font-size:16px;font-weight:800;border-radius:14px;border:none;background:linear-gradient(180deg,var(--acc),var(--acc2));color:#10162f;box-shadow:0 3px 0 rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.35);direction:rtl}
 .fback[hidden]{display:none}
 #rback{position:sticky;top:0;z-index:5}
+
+
+/* ---- trial window (hq37) ---- */
+.trial-badge{position:fixed;inset-inline-start:10px;bottom:8px;z-index:60;font-size:.68rem;color:#c9d2f0;background:rgba(12,17,38,.75);border:1px solid rgba(255,255,255,.12);padding:5px 10px;border-radius:999px;pointer-events:none}
+.trial-over{position:fixed;inset:0;z-index:9998;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(8,12,28,.96);backdrop-filter:blur(6px)}
+.trial-over .trial-card{max-width:420px;text-align:center;background:linear-gradient(180deg,#1b2447,#141a33);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:28px 22px;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.trial-over .trial-emoji{font-size:46px;line-height:1;margin-bottom:10px}
+.trial-over h2{font-family:'Baloo Bhaijaan 2','Cairo',sans-serif;font-size:1.35rem;margin:0 0 10px;color:#fff}
+.trial-over p{margin:0 0 8px;color:#c9d2f0;line-height:1.6;font-size:.95rem}
+.trial-over .trial-en{font-size:.8rem;color:#8e9ac4}
+body.trial-locked{overflow:hidden}
