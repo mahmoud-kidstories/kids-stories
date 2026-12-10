@@ -9,7 +9,9 @@
     var s=document.createElement('style'); s.id='pickCss';
     s.textContent='#grid.no-pick>*:not(.pick-hint){display:none!important}'+
       '#grid .pick-hint{grid-column:1/-1;text-align:center;padding:28px 16px;color:#c9d2f0;line-height:1.8;font-size:1.05rem;font-weight:700}'+
-      '#grid .pick-hint .en{display:block;font-size:.85rem;font-weight:600;color:#8e9ac4;margin-top:8px;direction:ltr}';
+      '#grid .pick-hint .en{display:block;font-size:.85rem;font-weight:600;color:#8e9ac4;margin-top:8px;direction:ltr}'+
+      'html[lang="ar"] #grid .pick-hint .en{display:none!important}'+
+      'html[lang="en"] #grid .pick-hint .ar{display:none!important}';
     (document.head||document.documentElement).appendChild(s);
   }
   function strip(){
@@ -24,7 +26,7 @@
     if(!g.querySelector('.pick-hint')){
       var d=document.createElement('div');
       d.className='pick-hint'; d.setAttribute('role','status');
-      d.innerHTML='اختار سلسلة أو موضوع أو وقت ✨<span class="en" dir="ltr">Pick a series, a topic or a time ✨</span>';
+      d.innerHTML='<span class="ar">اختار سلسلة أو موضوع أو وقت ✨</span><span class="en" dir="ltr">Pick a series, a topic or a time ✨</span>';
       g.appendChild(d);
     }
   }
