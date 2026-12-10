@@ -197,7 +197,7 @@ nav#nav button{display:inline-flex;align-items:center;justify-content:center;gap
 
 /* tidy layout: labelled, single-line filter rows */
 .rowlab{font-size:.72rem;letter-spacing:.02em;color:var(--mut);margin:10px 2px -2px;font-weight:700}
-.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.tabs{flex-wrap:wrap;overflow:visible;scrollbar-width:none;padding-bottom:2px}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{flex:0 0 auto;white-space:nowrap}
 .slotgroup summary::after{content:"⌄";float:inline-end;opacity:.6;font-weight:700;transition:transform .2s}
