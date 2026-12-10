@@ -22,8 +22,12 @@ const ver=s=>s.versions.find(v=>v.lang===lang)||s.versions[0];
 const day=()=>Math.floor((Date.now()+2*3600e3)/864e5);
 const band=()=>{const h=new Date().getHours();return h>=5&&h<12?"morning":h>=12&&h<15?"lunch":h>=15&&h<19?"day":"night"};
 function night(){let n=stories.filter(s=>s.slot===band()&&ver(s).audio&&s.published);if(!n.length)n=stories.filter(s=>s.slot==="night"&&ver(s).audio&&s.published);return n.length?n[day()%n.length]:null}
-function card(s){const v=ver(s),d=document.createElement("div");d.className="card";
- d.innerHTML=`<img loading="lazy" src="${pub(s.cover)}" alt=""><div class="t">${s.emoji||""} ${v.title}<div class="badge">${s.voice==="mahmoud"?"🎙️ "+T[lang].vMahmoud:"🔊 "+T[lang].vGen}</div></div>`;
+let PLAYS=null;
+function applyPlays(nodes){for(var i=0;i<nodes.length;i++){var n=nodes[i],c=PLAYS?PLAYS[n.dataset.sid]:undefined;if(c===undefined||!c)continue;var el=n.querySelector(".plays");if(el){el.hidden=false;el.textContent="\u25b6 "+c}}}
+function fillPlays(){var nodes=document.querySelectorAll(".card[data-sid]");if(!nodes.length)return;if(PLAYS){applyPlays(nodes);return}
+ fetch(C.SUPABASE_URL+"/rest/v1/rpc/story_plays_public",{method:"POST",headers:H({"Content-Type":"application/json"}),body:"{}"}).then(r=>r.ok?r.json():[]).then(function(list){PLAYS={};(list||[]).forEach(function(x){PLAYS[x.story_id]=x.plays});applyPlays(nodes)}).catch(function(){})}
+function card(s){const v=ver(s),d=document.createElement("div");d.className="card";d.dataset.sid=s.id;
+ d.innerHTML=`<img loading="lazy" src="${pub(s.cover)}" alt=""><div class="t">${s.emoji||""} ${v.title}<div class="badge">${s.voice==="mahmoud"?"🎙️ "+T[lang].vMahmoud:"🔊 "+T[lang].vGen}</div><span class="plays" hidden style="display:inline-block;margin-top:4px;font-size:.78rem;font-weight:700;color:#ffd166"></span></div>`;
  const f=document.createElement("button");f.className="fav";f.textContent=favs.includes(s.id)?"❤️":"🤍";f.onclick=e=>{e.stopPropagation();favs=favs.includes(s.id)?favs.filter(x=>x!==s.id):[...favs,s.id];localStorage.favs=JSON.stringify(favs);render()};
  d.append(f);d.onclick=()=>open(s);return d}
 const CATS=[["all","📚",{ar:"الكل",en:"All"}],["girl","👧",{ar:"حواديت البنات",en:"Girls' stories"}],["zein","🚀",{ar:"سلسلة زين",en:"Zein series"}],["joshua","🌸",{ar:"سلسلة جوشا",en:"Jannah series"}],["boys","🧑",{ar:"حواديت ولاد",en:"Boys' stories"}],["mahmoud-voice-trial","🎙️",{ar:"بصوت محمود",en:"Mahmoud's voice"}],["hokosh","🧔",{ar:"حكاوي عم حوكش",en:"Uncle Hokosh tales"}]];
@@ -31,7 +35,7 @@ const catOk=s=>cat==="all"||s.series===cat;
 const TOPICS=[["all","✨",{ar:"الكل",en:"All"}],["animals","🦁",{ar:"حيوانات",en:"Animals"}],["space","🌌",{ar:"فضاء",en:"Space"}],["values","💛",{ar:"قيم",en:"Values"}]];
 const topicOk=s=>topic==="all"||s.topic===topic;
 function ageOrd(l){try{const KD=JSON.parse(localStorage.kids||"[]"),kid=KD.find(k=>k.name===(localStorage.kidActive||""));return kid?[...l].sort((a,b)=>((b.age===kid.age?1:0)-(a.age===kid.age?1:0))):l}catch(e){return l}}
-function render(){const t=T[lang];document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
+function render(){const t=T[lang];setTimeout(fillPlays,80);document.documentElement.lang=lang;document.documentElement.dir=lang==="ar"?"rtl":"ltr";
   try{
     if(!window.__shellLabels){window.__shellLabels=function(){
       try{
